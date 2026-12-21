@@ -1,60 +1,88 @@
 # Academy audit fixes: branch \`fix/academy-audit\`
 
-Local branch only, based on \`main\` at \`7047ae9\`. Nothing has been pushed, and \`main\` is unchanged.
+This is a local branch only, based on \`main\` at \`7047ae9\`. Nothing has been pushed, and \`main\` is unchanged.
 
 ## Commits
 | Commit | Summary |
 |---|---|
-| \`d2a2661\` | Accessibility fixes, sticky-header anchor fix, and local (untrimmed) copies of the bar logos |
-| \`27e2f6f\` | theme-color, Open Graph/Twitter meta tags, preconnect to fonts.gstatic.com |
+| \`d2a2661\` | Accessibility fixes, sticky-header anchor fix, and local copies of the bar logos |
+| \`27e2f6f\` | theme-color, Open Graph/Twitter meta tags, and preconnect to fonts.gstatic.com |
 | \`785df03\` | Mobile header nav kept on one row |
-| \`a8f8294\` | Official seal logo in the header, favicon, apple-touch-icon and og:image; trimmed local bar logos in \`img/bar/\` |
-| (this file) | \`CHANGES-academy-audit.md\` |
+| \`a8f8294\` | Official seal in the header, plus favicon, apple-touch-icon and og:image. Local trimmed bar logos in \`img/bar/\` |
+| \`baf8717\` | First version of this file |
+| \`e2a6fdd\` | Logo placement aligned with the Design Consistency Bot's shared files and specs (header, hero, head tags, bar) |
+| (this commit) | Updated \`CHANGES-academy-audit.md\` |
 
 ## Changes and reasons
 
 ### Accessibility (\`d2a2661\`)
-- **Skip link** "Skip to content" added as the first element (\`index.html:31\`, \`css/styles.css:30-31\`). It jumps to \`<main id="main" tabindex="-1">\`.
-- **Landmark label:** the header \`<nav>\` now has \`aria-label="Primary"\` (\`index.html:35\`), so it can be told apart from the ministry bar nav.
-- **Visible keyboard focus:** added a \`:focus-visible\` outline in teal, white on the ministry bar (\`css/styles.css:32-33\`).
-- **Anchor targets hidden by the sticky header:** on mobile the sticky header was 178 px tall, so tapping About or Visit left the section heading hidden behind it. Sections now have \`scroll-margin-top\` (6rem on desktop, 12rem on mobile; \`css/styles.css:35-36\`). After the fix, the headings land below the header at 390 px and on desktop.
-- The contrast of the existing palette already passes WCAG AA (muted #5d7073 on white is 5.21:1), so no color changes were needed. \`lang="en"\` and the heading order were already correct.
+- **Skip link:** "Skip to content" is now the first element on the page (\`index.html:30\`). It jumps to \`<main id="main" tabindex="-1">\` (\`index.html:42\`).
+- **Landmark label:** the header \`<nav>\` now has \`aria-label="Primary"\` (\`index.html:34\`), so it can be told apart from the ministry bar nav.
+- **Keyboard focus:** added a visible \`:focus-visible\` outline in teal, and white on the ministry bar (\`css/styles.css:34-35\`).
+- **Anchor targets hidden by the sticky header:** on mobile, the sticky header was 178 px tall, so tapping About or Visit left the section heading hidden behind it. Sections now have \`scroll-margin-top\`: 6rem on desktop and 12rem on mobile (\`css/styles.css:37-38\`). The headings now land below the header.
+- **Contrast:** the existing palette already passes WCAG AA (muted #5d7073 on white is 5.21:1), so no colors changed. \`lang="en"\` and the heading order were already correct.
 
-### Performance (\`d2a2661\`, finished in \`a8f8294\`)
-- The three ministry-bar logos were loaded from \`raw.githubusercontent.com\` and totaled about 1.39 MB. They are now **local, trimmed, resized PNG + WebP copies in \`img/bar/\`**, about 58 KB together as WebP. Each has \`width\`/\`height\`, \`loading="lazy"\` and \`decoding="async"\` (\`index.html:82-84\`).
-- Added \`<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\` (\`index.html:26\`).
+### Performance (\`d2a2661\`, \`a8f8294\`, \`e2a6fdd\`)
+- **Bar logos:** the three ministry-bar logos used to load from \`raw.githubusercontent.com\` and totaled about 1.39 MB. They are now local optimized copies:
+  - Church and Gen One: trimmed PNG + WebP in \`img/bar/\`.
+  - Academy: the shared \`img/logo/tba-eagle-256\` PNG + WebP.
+- **Image attributes:** every image has \`width\`/\`height\`. Bar images also have \`loading="lazy"\` and \`decoding="async"\`.
+- **Fonts:** added a preconnect to fonts.gstatic.com (\`index.html:24\`).
 
-### SEO and sharing (\`27e2f6f\`, \`a8f8294\`)
-- Added \`theme-color\` #004c54, Open Graph tags (type, site_name, title, description, locale) and Twitter card tags (\`index.html:8-16\`).
-- Added \`og:image\` / \`twitter:image\` pointing to \`img/social/og-image.png\` (1200×630, seal plus name) (\`index.html:17-21\`). The paths are relative for now. Social sites need absolute URLs, so they should be made absolute once the Academy domain is set.
-- Added a favicon (\`favicon.ico\` with 16/32/48 px plus a PNG icon) and \`apple-touch-icon.png\` (180 px), all made from the seal (\`index.html:22-24\`). This also fixes the \`/favicon.ico\` 404 console error.
+### SEO and sharing (\`27e2f6f\`, \`e2a6fdd\`)
+- Added \`theme-color\` #004c54, Open Graph tags and Twitter card tags (\`index.html:8-16\`).
+- **og:image / twitter:image:** \`img/logo/tba-seal-1024.png\` (\`index.html:17-21\`).
+- **Favicon:** \`img/logo/tba-seal-32.png\` (\`index.html:22\`). There is no 16 px version, per the guidance. This also fixes the old \`/favicon.ico\` 404.
+- **apple-touch-icon:** \`img/logo/tba-seal-180.png\` (\`index.html:23\`).
+- The og:image path is relative. Social sites need an absolute URL, so it should become absolute once the Academy domain is set.
 
 ### Mobile (\`785df03\`)
-- Below about 430 px, the "Ask about enrollment" button used to wrap onto a third header row, making the sticky header 178 px tall. Tighter gaps and button padding now keep the nav on one row from about 360 px up (\`css/styles.css:37-39\`). The header is now 129 px at 390 px. At 320 px the button still wraps, and the header is 158 px.
+- Below about 430 px, the "Ask about enrollment" button used to wrap onto a third header row. Tighter gaps and button padding now keep the nav on one row from about 360 px up (\`css/styles.css:39-41\`).
 
-### Logo, following Jacob's decision and the Design Consistency Bot's specs (\`a8f8294\`)
-- **Header:** the CSS text "TBA" tile is replaced by the official round teal seal. The text name "Temple Baptist Academy / Wichita, Kansas" stays beside it. The image has alt "Temple Baptist Academy" (\`index.html:34\`). It displays at **60 px on desktop and 46 px on mobile** (\`css/styles.css:40-45\`), within the spec ranges of 56–64 and 44–48. Clear space is at least 25% of the logo height: 16 px gap to the text, and 16 px (desktop) or 12 px (mobile) header padding.
-- **Seal files:** \`img/logo/tba-seal-{1024,512,256,128}.{png,webp}\`, plus the Design bot's \`tba-seal-180.png\` and \`tba-seal-32.png\`. These are copied from \`/workspace/tbc-logo-assets/tba/\` so all sites match. The missing WebP versions (1024, 128) were generated from those PNGs. The seal was not stretched, recolored or circle-cropped. The Design bot's files already have the outer teal background removed and a soft drop shadow.
-- **Eagle files:** \`img/logo/tba-eagle-{512,256,128}.{png,webp}\`, also from the Design bot. The eagle is only used on the dark #004c54 bar.
-- **Ministry bar:** uses the white eagle for the Academy, plus the TBC and Gen One logos. All three are trimmed to the artwork, given the same 4% margin, and scaled so the artwork is the same height. They sit in **equal boxes** (240×80 desktop, 160×56 mobile) with \`object-fit: contain\`, centered (\`css/styles.css:26-27, 46\`). The existing white filter is kept. The **hrefs are unchanged**.
-- **Bar alt text:** "Temple Baptist Church", "Generation One" and "Temple Baptist Academy", as requested. Because each link also shows the same name as visible text, axe reports a minor \`image-redundant-alt\` notice. Screen readers may read the name twice. If that's a problem, \`alt=""\` fixes it.
-- The 516 KB original \`TBA-color.png\` is kept in the repo but **not loaded by the page**.
+### Logo, following Jacob's decision and the Design Consistency Bot's specs (\`a8f8294\`, \`e2a6fdd\`)
+- **Shared files:** \`img/logo/\` holds byte-identical copies of \`/workspace/tbc-logo-assets/tba/\`:
+  - \`tba-seal-{1024,512,256,180,128,32}.png\`
+  - \`tba-seal-{512,256}.webp\`
+  - \`tba-eagle-{512,256,128}.png\`
+  - \`tba-eagle-{256,128}.webp\`
+- **Header (\`index.html:33\`):** the CSS text "TBA" tile is replaced by the seal (\`tba-seal-256.png\` + WebP). The text name "Temple Baptist Academy / Wichita, Kansas" stays beside it, and the alt text is "Temple Baptist Academy".
+  - Display size is **60 px on desktop and 56 px on mobile** (\`css/styles.css:42-47\`).
+  - Clear space is at least 25% of the logo height.
+- **Hero (\`index.html:44-55\`):** the seal (\`tba-seal-512.png\` + WebP) sits beside the headline at **220 px on desktop**. On mobile it sits above the text at **180 px** (\`css/styles.css:49-53\`). No filter is applied to the seal anywhere.
+- **Ministry bar (\`index.html:84-86\`):**
+  - The Academy logo is the local \`img/logo/tba-eagle-256.png\` + WebP.
+  - All three logos sit in the **same square box**: 120 px on desktop, 96 px on mobile. Each is centered with \`object-fit: contain\` (\`css/styles.css:26-27, 48\`).
+  - The white \`brightness(0) invert(1)\` filter now applies **only** to the Church and Gen One marks (\`css/styles.css:28-29\`). The eagle is already white, and the seal must never be inverted.
+  - The bar **hrefs are unchanged**.
+- **Bar alt text:** "Temple Baptist Church", "Generation One" and "Temple Baptist Academy". Each link also shows the same name as visible text, so axe reports a minor \`image-redundant-alt\` notice. If that matters, \`alt=""\` on the bar images fixes it.
+- The 516 KB original \`TBA-color.png\` stays in the repo but is **not loaded by the page**.
 
 ### Results after the fixes (local serve)
-- **Lighthouse mobile:** Performance 100, Accessibility 100, Best Practices 100, SEO 100 (before: 92 / 100 / 96 / 100). CLS fell from 0.174 to 0.018.
-- **Lighthouse desktop:** 100 in all four categories.
-- **Page weight:** about 157 KB on mobile (before: about 1.44 MB). No third-party image requests remain. No horizontal overflow at 320, 390 or 1366 px.
+- **Lighthouse mobile and desktop:** 100 in Performance, Accessibility, Best Practices and SEO. Before the fixes, mobile was 92 / 100 / 96 / 100.
+- **Mobile CLS:** 0.009 (before: 0.174).
+- **Page weight:** about 188 KB (before: about 1.44 MB). No third-party image requests remain.
+- **Layout:** no horizontal overflow at 320, 390 or 1366 px. No console errors.
 
 ### Decisions applied
-- The logo is the round teal seal as the primary logo. The white eagle is used in the bar.
+- The round teal seal is the primary logo, used in the header, hero, favicon, apple-touch-icon and og:image. The white eagle is used in the bar.
 - **No member app link** was added to the Academy site or its bar.
-- The phone stays (316) 348-0260, the only official number. The repo already used it, and 316-844-6987 does not appear anywhere in the repo.
-- No service times were added.
+- The phone stays **(316) 348-0260**, the only official number. 316-844-6987 does not appear in the site files.
+- No service times were added. If Wednesday is ever listed, it is 7:00 PM.
+
+## Known issue for the Design Consistency Bot
+In the same **square** bar box, the Church and Gen One logos look much smaller than the eagle. They are wide wordmarks, about 3:1, so \`object-fit: contain\` in a square box limits them by width. On desktop they render about 120×39 px and 120×42 px, while the eagle renders about 106 px tall.
+
+Before this change, the bar used wide 240×80 boxes with all three logos normalized to the same artwork height, and they looked evenly sized. Options:
+- Use wide boxes for wordmarks.
+- Accept the size difference.
+- Ask the Church and Gen One owners for square stacked versions of their logos.
+
+See \`/workspace/tbc-orchestrator/reports/tba-logo-placement.md\`.
 
 ## Deliberately left unchanged (pending Jacob)
-- **Links to the other sites:** the header "Church" link and the bar links still use \`htmlpreview.github.io\` URLs (\`index.html:38, 82-83\`). They will be replaced once the real URLs are known.
-- **Academy domain:** no canonical URL or absolute og:image/og:url yet.
-- **ZIP code** (67207 as shown) and **giving URL**: unchanged.
-- **Real content:** the Visit section still says "Grades, tuition, and enrollment dates can be added as soon as you send them." (\`index.html\` Visit section). It was left as is until Jacob supplies the content.
-- **Ministry bar background:** kept at #004c54. The shared #7a8fac bar color recommended by the Design bot is still Jacob's decision.
+- **Links to the other sites:** the header "Church" link and the bar links still use \`htmlpreview.github.io\` URLs (\`index.html:38, 84-85\`), until the real URLs are known.
+- **Academy domain:** there is no canonical URL yet, and og:image is still a relative path.
+- **ZIP code** (shown as 67207) and **giving URL:** unchanged.
+- **Real content:** the Visit section still says "Grades, tuition, and enrollment dates can be added as soon as you send them." (\`index.html:73\`). It stays until Jacob supplies the content.
+- **Ministry bar background:** kept at **#004c54**. The shared **#7a8fac** bar color is still Jacob's decision.
 - No footer was added. A shared footer is part of the cross-site proposal.
