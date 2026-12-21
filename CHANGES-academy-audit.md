@@ -89,5 +89,5 @@ See \`/workspace/tbc-orchestrator/reports/tba-logo-placement.md\`.
 
 ## Ministry bar: trimmed shared logos (Dec 21, 2026)
 - Swapped the Church and Gen One bar logos for the Design bot's trimmed files in `/workspace/tbc-logo-assets/` (`img/bar/tbc-wordmark-160.*`, `img/bar/gen-one-logo-160.*`), and removed the old untrimmed copies.
-- Logo boxes are 240x80 on desktop and 180x60 on mobile. Logos display at 80% of box height, and Gen One at 75% (about 94% of the fitted size). All three bar logos are white silhouettes using `brightness(0) invert(1)`, and that filter is used only in the bar, never on the seal.
+- Logo boxes are 240x80 on desktop and 180x60 on mobile. Church displays at 80% of box height, the eagle at 100% (80px or 60px), and Gen One at 75% (about 94% of the fitted size). All three bar logos are white silhouettes using `brightness(0) invert(1)`, and that filter is used only in the bar, never on the seal.
 - The bar background stays `#004c54` until Jacob decides on the shared `#7a8fac`.

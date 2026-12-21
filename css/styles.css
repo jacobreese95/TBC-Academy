@@ -25,6 +25,7 @@ article{background:#f6f7f7;border-radius:18px;padding:1.3rem}article p,.visit p{
 .ministry-bar a{display:flex;flex-direction:column;align-items:center;gap:.55rem;margin:0;color:#fff;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
 .ministry-bar picture{display:flex;align-items:center;justify-content:center;width:240px;height:80px}
 .ministry-bar img[src*="gen-one-logo"]{height:75%}
+.ministry-bar img[src*="tba-eagle"]{height:100%}
 .ministry-bar img{width:auto;height:80%;max-width:100%;object-fit:contain;object-position:center;filter:brightness(0) invert(1)}
 /* Only the white Church and Generation One marks are turned white; the eagle is already white, and the seal must never be inverted. */
 @media(max-width:800px){.header-inner,.visit-card{flex-direction:column;align-items:flex-start}nav{display:flex;flex-wrap:wrap;gap:.7rem}nav a{margin:0}}
