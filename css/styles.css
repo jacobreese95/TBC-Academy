@@ -26,3 +26,11 @@ article{background:#f6f7f7;border-radius:18px;padding:1.3rem}article p,.visit p{
 .ministry-bar a{display:flex;flex-direction:column;align-items:center;gap:.55rem;margin:0;color:#fff;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
 .ministry-bar img{width:120px;height:88px;object-fit:contain;filter:brightness(0) invert(1)}
 @media(max-width:800px){.header-inner,.visit-card{flex-direction:column;align-items:flex-start}nav{display:flex;flex-wrap:wrap;gap:.7rem}nav a{margin:0}}
+/* Accessibility: skip link, visible keyboard focus, anchor targets clear of the sticky header */
+.skip-link{position:fixed;left:1rem;top:-4rem;z-index:20;background:var(--teal);color:#fff;padding:.6rem 1rem;border-radius:0 0 10px 10px;font-weight:700;transition:top .15s}
+.skip-link:focus{top:0}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.ministry-bar a:focus-visible{outline-color:#fff}
+main:focus{outline:none}
+section[id]{scroll-margin-top:6rem}
+@media(max-width:800px){section[id]{scroll-margin-top:12rem}}
