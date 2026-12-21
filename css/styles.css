@@ -34,3 +34,6 @@ article{background:#f6f7f7;border-radius:18px;padding:1.3rem}article p,.visit p{
 main:focus{outline:none}
 section[id]{scroll-margin-top:6rem}
 @media(max-width:800px){section[id]{scroll-margin-top:12rem}}
+/* Mobile: keep the header nav on one row where it fits (the enrollment button used to wrap to a third row below ~430px) */
+@media(max-width:800px){header nav{gap:.6rem}header nav a{white-space:nowrap}header nav .btn{padding:.6rem .9rem;font-size:.92rem}}
+@media(max-width:380px){header nav .btn{padding:.55rem .7rem;font-size:.85rem}header nav{gap:.5rem}}
