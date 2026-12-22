@@ -1,5 +1,5 @@
 
-:root{--teal:#004c54;--silver:#e7e8e8;--ink:#1c2b2d;--muted:#5d7073;--font:Outfit,system-ui,sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
+:root{--teal:#004c54;--silver:#e7e8e8;--ink:#1c2b2d;--muted:#516077;--font:Outfit,system-ui,sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
 *{box-sizing:border-box}body{margin:0;font-family:var(--font);color:var(--ink);background:#f7f7f7;line-height:1.55}a{color:var(--teal);text-decoration:none}
 .container{width:min(1080px,calc(100% - 2.5rem));margin:auto}
 .site-header{background:#fff;border-bottom:1px solid #e4e4e4;position:sticky;top:0;z-index:5}
@@ -253,3 +253,12 @@ header nav a{display:inline-flex;align-items:center;min-height:44px}
   .ministry-bar{background:var(--teal)!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 .not-found{padding:64px 0} .not-found .lead a{text-decoration:underline;text-underline-offset:2px}
+
+/* Accessibility: contrast and focus, matching the main site's a11y/contrast-focus standard */
+/* --muted is now #516077 (was #5d7073): 5.96:1 on the #f7f7f7 page background, 6.38:1 on white, 5.87:1 on the #f3f6f6 hero */
+:focus-visible{border-radius:4px}
+.skip-link:focus-visible{top:0}
+summary:focus-visible,.nav-toggle:focus-visible{border-radius:10px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
