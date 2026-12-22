@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Temple Baptist Academy | Wichita</title>
   <meta name="description" content="Temple Baptist Academy in Wichita, Kansas. A Christ-centered school and ministry of Temple Baptist Church.">
   <meta name="theme-color" content="#004c54">
@@ -33,9 +33,10 @@
     <a class="brand" href="index.html"><picture><source type="image/webp" srcset="img/logo/tba-seal-256.webp"><img class="brand-logo" src="img/logo/tba-seal-256.png" alt="Temple Baptist Academy" width="256" height="256" decoding="async"></picture><span>Temple Baptist Academy<small>Wichita, Kansas</small></span></a>
     <nav aria-label="Primary">
       <a href="#about">About</a>
+      <a href="#enroll">Enrollment</a>
       <a href="#visit">Visit</a>
       <a href="https://htmlpreview.github.io/?https://github.com/jacobreese95/TBC-Website/blob/main/index.html">Church</a>
-      <a class="btn" href="mailto:tbcwichita@gmail.com">Ask about enrollment</a>
+      <a class="btn" href="#enroll">Ask about enrollment</a>
     </nav>
   </div>
 </header>
@@ -47,8 +48,8 @@
         <h1>Christ-centered learning<br>for the next generation.</h1>
         <p class="lead">Temple Baptist Academy is a Christian school in Wichita, preparing students academically and spiritually for a life of service to Jesus Christ.</p>
         <div class="hero-actions">
-          <a class="btn" href="mailto:tbcwichita@gmail.com">Ask about enrollment</a>
-          <a class="btn btn-secondary" href="tel:+13163480260">Call (316) 348-0260</a>
+          <a class="btn" href="#visit">Schedule a Visit</a>
+          <a class="btn btn-secondary" href="#enroll">Enrollment</a>
         </div>
       </div>
       <picture class="hero-logo"><source type="image/webp" srcset="img/logo/tba-seal-512.webp"><img src="img/logo/tba-seal-512.png" alt="Temple Baptist Academy" width="512" height="512" decoding="async"></picture>
@@ -65,17 +66,62 @@
       </div>
     </div>
   </section>
-  <section id="visit" class="visit">
+  <section id="enroll" class="enroll" aria-labelledby="enroll-title">
+    <div class="container">
+      <p class="eyebrow">Enrollment</p>
+      <h2 id="enroll-title">Four steps to enroll.</h2>
+      <ol class="steps">
+        <li>
+          <h3>Contact us</h3>
+          <p>Call <a href="tel:+13163480260">(316) 348-0260</a> or email <a href="mailto:tbcwichita@gmail.com?subject=Academy%20enrollment%20question">tbcwichita@gmail.com</a> to ask about enrollment.</p>
+        </li>
+        <li>
+          <h3>Visit or tour</h3>
+          <p>Come see the school on the Temple Baptist Church campus at 11801 E Lincoln St. <a href="#visit">Plan a visit</a>.</p>
+          <!-- TODO(Jacob): confirm how visits/tours are scheduled (by appointment? set times?) -->
+        </li>
+        <li>
+          <h3>Application</h3>
+          <p>Ask the office about the application by phone or email.</p>
+          <!-- TODO(Jacob): provide the application form (link or download) and any application requirements -->
+          <p class="placeholder">Application form: [Details coming soon &mdash; confirm with Jacob]</p>
+        </li>
+        <li>
+          <h3>Enrollment</h3>
+          <p>Complete enrollment with the office.</p>
+          <!-- TODO(Jacob): provide enrollment steps, required documents, and enrollment dates -->
+          <p class="placeholder">Enrollment details: [Details coming soon &mdash; confirm with Jacob]</p>
+        </li>
+      </ol>
+      <div class="facts">
+        <h3>Enrollment details</h3>
+        <dl>
+          <!-- TODO(Jacob): grades offered -->
+          <div><dt>Grades offered</dt><dd class="placeholder">[Details coming soon &mdash; confirm with Jacob]</dd></div>
+          <!-- TODO(Jacob): tuition and fees -->
+          <div><dt>Tuition</dt><dd class="placeholder">[Details coming soon &mdash; confirm with Jacob]</dd></div>
+          <!-- TODO(Jacob): enrollment dates / deadlines -->
+          <div><dt>Enrollment dates</dt><dd class="placeholder">[Details coming soon &mdash; confirm with Jacob]</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section id="visit" class="visit" aria-labelledby="visit-title">
     <div class="container visit-card">
       <div>
         <p class="eyebrow">Plan a visit</p>
-        <h2>Come see the school.</h2>
-        <p>Call or email the church office. Grades, tuition, and enrollment dates can be added as soon as you send them.</p>
+        <h2 id="visit-title">Come see the school.</h2>
+        <p>Call or email to schedule a visit to Temple Baptist Academy on the Temple Baptist Church campus.</p>
+        <!-- TODO(Jacob): confirm visit/tour availability and whether visits are by appointment -->
+        <div class="visit-actions">
+          <a class="btn" href="mailto:tbcwichita@gmail.com?subject=Academy%20visit%20request">Schedule a Visit by Email</a>
+          <a class="btn btn-secondary" href="tel:+13163480260">Call (316) 348-0260</a>
+        </div>
       </div>
       <div class="contact">
         <p><strong>Office</strong><br><a href="tel:+13163480260">(316) 348-0260</a></p>
-        <p><strong>Email</strong><br><a href="mailto:tbcwichita@gmail.com">tbcwichita@gmail.com</a></p>
-        <p><strong>Campus</strong><br>11801 E Lincoln St<br>Wichita, KS 67207</p>
+        <p><strong>Email</strong><br><a href="mailto:tbcwichita@gmail.com?subject=Academy%20visit%20request">tbcwichita@gmail.com</a></p>
+        <p><strong>Campus</strong><br><a href="https://www.google.com/maps/search/?api=1&amp;query=11801+E+Lincoln+St%2C+Wichita%2C+KS+67207" target="_blank" rel="noopener">11801 E Lincoln St<br>Wichita, KS 67207</a><br><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=11801+E+Lincoln+St%2C+Wichita%2C+KS+67207" target="_blank" rel="noopener">Get directions (Google Maps)</a></p>
       </div>
     </div>
   </section>
@@ -84,6 +130,11 @@
   <a href="https://htmlpreview.github.io/?https://github.com/jacobreese95/TBC-Website/blob/main/index.html"><picture><source type="image/webp" srcset="img/bar/tbc-wordmark-160.webp"><img src="img/bar/tbc-wordmark-160.png" alt="Temple Baptist Church" width="548" height="160" loading="lazy" decoding="async"></picture><span>Church</span></a>
   <a href="https://htmlpreview.github.io/?https://github.com/jacobreese95/generation-one/blob/main/index.html"><picture><source type="image/webp" srcset="img/bar/gen-one-logo-160.webp"><img src="img/bar/gen-one-logo-160.png" alt="Generation One" width="504" height="160" loading="lazy" decoding="async"></picture><span>Generation One</span></a>
   <a href="index.html"><picture><source type="image/webp" srcset="img/logo/tba-eagle-256.webp"><img src="img/logo/tba-eagle-256.png" alt="Temple Baptist Academy" width="256" height="256" loading="lazy" decoding="async"></picture><span>Academy</span></a>
+</nav>
+<!-- Mobile-only sticky actions (<= 600px). Hidden on larger screens with CSS. -->
+<nav class="mobile-cta" aria-label="Quick actions">
+  <a class="btn btn-secondary" href="tel:+13163480260" aria-label="Call (316) 348-0260">Call</a>
+  <a class="btn" href="#visit">Schedule a Visit</a>
 </nav>
 </body>
 </html>
