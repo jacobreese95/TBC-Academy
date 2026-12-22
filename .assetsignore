@@ -1,0 +1,24 @@
+# Files in the repo root that are NOT part of the public site.
+# Wrangler skips anything matching these patterns when it uploads static assets.
+.git/
+.github/
+.gitignore
+.assetsignore
+wrangler.jsonc
+wrangler.toml
+node_modules/
+.wrangler/
+.dev.vars*
+*.md
+*.patch
+package.json
+package-lock.json
+tests/
+test/
+scripts/
+playwright.config.*
+playwright-report/
+test-results/
+qa.config.json
+.htmlvalidate.json
+.htmlvalidateignore
