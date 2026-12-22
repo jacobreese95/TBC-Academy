@@ -238,3 +238,17 @@ header nav a{display:inline-flex;align-items:center;min-height:44px}
   .mobile-cta{gap:.5rem;padding-left:.6rem;padding-right:.6rem}
   .mobile-cta .btn{white-space:nowrap;padding-left:.5rem;padding-right:.5rem;font-size:.95rem}
 }
+/* Print: white background, no sticky bars or menus, readable links, cards kept together */
+@media print{
+  body{background:#fff;color:#000;padding-bottom:0}
+  .mobile-cta,.skip-link,.nav-menu,.nav-toggle{display:none!important}
+  .site-header{position:static}
+  .hero{background:#fff;padding:24px 0}
+  a{color:#000}
+  article,.steps li,.facts,.faq details,.visit-card{break-inside:avoid;box-shadow:none}
+  .faq details::details-content{content-visibility:visible;display:block}
+  .faq details>*{display:block}
+  .faq details>summary::after{display:none}
+  /* keep the teal bar so the white ministry logos stay visible (the seal is never in the bar) */
+  .ministry-bar{background:var(--teal)!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
