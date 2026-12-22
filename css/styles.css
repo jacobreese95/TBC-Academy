@@ -176,3 +176,57 @@ section[id]{scroll-margin-top:6rem}
 .site-footer nav{display:block}
 .site-footer nav ul{width:100%}
 @media(max-width:600px){body{padding-bottom:calc(6.25rem + env(safe-area-inset-bottom,0px))}}
+/* Mobile typography (feat/mobile-typography) */
+/* Fluid type scale: Design Bot shared scale (TOP5.md section 5), Outfit + Cormorant Garamond */
+h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1}
+h2{font-size:clamp(1.75rem,3.5vw,2.5rem);line-height:1.1}
+h3{font-size:1.25rem;line-height:1.2}
+.faq summary h3{font-size:clamp(1rem,2.5vw,1.125rem);line-height:1.3}
+.footer-heading{font-size:.8rem}
+.lead{font-size:clamp(1rem,2.2vw,1.125rem);line-height:1.55}
+.section-lead{font-size:clamp(1rem,2.2vw,1.125rem);line-height:1.55}
+body{font-size:1rem;line-height:1.55}
+.footer-sub,.footer-bottom p,.ministry-bar a{font-size:.875rem;line-height:1.45}
+/* Compact header below 800px: seal (56px) and name on the left, a no-JS Menu button on the right */
+.nav-menu{display:contents}
+.nav-toggle{display:none}
+@media(max-width:800px){
+  .header-inner{flex-direction:row;align-items:center;justify-content:space-between;gap:.75rem}
+  .brand{min-width:0}
+  .brand span{font-size:clamp(.95rem,3.6vw,1.05rem)}
+  .nav-menu{display:block;position:relative;flex:none}
+  .nav-toggle{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;min-width:44px;padding:.5rem .9rem;border:1.5px solid var(--teal);border-radius:999px;color:var(--teal);font-weight:700;cursor:pointer;list-style:none}
+  .nav-toggle::-webkit-details-marker{display:none}
+  .nav-toggle-icon,.nav-toggle-icon::before,.nav-toggle-icon::after{display:block;width:18px;height:2px;background:var(--teal);border-radius:2px;position:relative}
+  .nav-toggle-icon::before,.nav-toggle-icon::after{content:"";position:absolute;left:0}
+  .nav-toggle-icon::before{top:-6px}
+  .nav-toggle-icon::after{top:6px}
+  .nav-menu[open] .nav-toggle{background:var(--teal);color:#fff}
+  .nav-menu[open] .nav-toggle-icon,.nav-menu[open] .nav-toggle-icon::before,.nav-menu[open] .nav-toggle-icon::after{background:#fff}
+  .nav-toggle:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+  header .nav-menu nav{display:none}
+  header .nav-menu[open] nav{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;position:absolute;right:0;top:calc(100% + .6rem);z-index:15;min-width:220px;background:#fff;border:1px solid #e4e4e4;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:.4rem}
+  header .nav-menu[open] nav a{display:flex;align-items:center;min-height:44px;margin:0;padding:.5rem .9rem;font-size:1rem;border-radius:10px}
+  header .nav-menu[open] nav .nav-church{display:flex}
+  header .nav-menu[open] nav .btn{display:inline-flex;justify-content:center;margin-top:.3rem;color:#fff}
+  .site-header .header-inner{padding:.6rem 0}
+  section[id]{scroll-margin-top:5.5rem}
+}
+/* Tap targets: at least 44px for links and controls (inline links inside sentences are exempt under WCAG 2.5.8) */
+.btn{min-height:44px;align-items:center}
+header nav a,.ministry-bar a,.mobile-cta a{min-height:44px}
+.steps a,.contact a,.visit-directions a,.faq details>p>a:only-child,.faq details>p>a:first-child{display:inline-flex;align-items:center;min-height:44px}
+.faq details>p a{display:inline-flex;align-items:center;min-height:44px}
+/* Desktop (> 800px): keep the nav visible even though the no-JS <details> menu is closed */
+@media(min-width:801px){
+  .nav-menu::details-content{content-visibility:visible;display:block}
+  .nav-toggle{display:none}
+}
+/* Tap targets: short nav labels also get a minimum width of 44px */
+header nav a,.site-footer a,.ministry-bar a{min-width:44px;justify-content:center}
+header nav a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:800px){
+  /* 320px: keep the school name beside the seal from wrapping into four lines */
+  .brand{gap:.6rem}
+  .brand span{font-size:clamp(.88rem,3.6vw,1.05rem)}
+}
