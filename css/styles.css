@@ -312,3 +312,89 @@ article,.steps li,.facts,.inquiry-cta,.visit-card,.events-inner{border-radius:va
 .ministry-bar a:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
 /* Print: use the same bar background so the navy labels stay readable (navy on teal is 1.73:1). */
 @media print{.ministry-bar{background:#7a8fac!important}}
+
+/* ux/teal-forward: Academy is teal #004c54 with white bar labels, per Jacob on Dec 22 (overrides the #7a8fac navy-label bar).
+   Teal-forward palette: a tint and shade scale built from #004c54, applied across the site. Copy, logo sizing and the seal (never inverted) are unchanged. */
+:root{
+  --teal:#004c54;          /* base */
+  --teal-950:#002a2e;      /* darkest shade */
+  --teal-900:#003a42;      /* dark shade: footer, button hover */
+  --teal-700:#0a5a63;      /* lighter shade: hover on dark bands */
+  --teal-300:#99b7bb;      /* mid tint: dividers on dark bands */
+  --teal-200:#c2d4d6;      /* tint: card and FAQ borders */
+  --teal-100:#e6f0f1;      /* light tint: tinted section bands */
+  --teal-50:#f2f8f8;       /* lightest tint: page background, hero */
+  --on-teal:#ffffff;
+  --on-teal-soft:#e6f0f1;  /* secondary text on dark teal */
+}
+body{background:var(--teal-50)}
+
+/* Hero: light teal tint */
+.hero{background:linear-gradient(180deg,var(--teal-50),var(--teal-100))}
+
+/* Section bands, alternating white and light teal tint; Visit and Upcoming events are full teal bands */
+#about{background:#fff}
+#academics{background:var(--teal-100)}
+#enroll{background:#fff}
+#faq{background:var(--teal-100)}
+#contact{background:#fff}
+#visit,.events{background:var(--teal)}
+
+/* Headings in teal */
+h1,h2,.footer-name{color:var(--teal)}
+h3{color:var(--teal)}
+
+/* Cards: teal-tinted border, teal top accent */
+article,.steps li,.facts,.inquiry-cta,.visit-card,.events-inner{border-color:var(--teal-200)}
+article,.facts,.visit-card,.events-inner{border-top:4px solid var(--teal)}
+#about article{background:var(--teal-50)}
+.academics article{background:#fff}
+.faq details{border-color:var(--teal-200);border-left:4px solid var(--teal)}
+.faq summary::after{color:var(--teal)}
+
+/* Buttons, including hover */
+.btn{background:var(--teal);color:var(--on-teal)}
+.btn:not(.btn-secondary):hover{background:var(--teal-900)}
+.btn-secondary{background:#fff;color:var(--teal);border-color:var(--teal)}
+.btn-secondary:hover{background:var(--teal-100)}
+.btn:not(.btn-secondary){box-shadow:0 10px 24px rgba(0,76,84,.22)}
+
+/* Links */
+a{color:var(--teal)}
+main a:not(.btn):hover,.not-found a:hover{color:var(--teal-900)}
+
+/* Header nav: hover and current-section states */
+.site-header{border-bottom:3px solid var(--teal)}
+header nav a:not(.btn):hover{color:var(--teal);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+header nav a[aria-current]{color:var(--teal);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+@media(max-width:800px){header .nav-menu[open] nav{border-color:var(--teal-200)}header .nav-menu[open] nav a:not(.btn):hover{background:var(--teal-100)}}
+
+/* Full teal bands: white text on the section itself (cards inside stay white) */
+/* The Visit and Upcoming events text sits inside white cards, so it keeps its normal colours. */
+
+/* Footer: dark teal band */
+.site-footer{background:var(--teal-900);border-top:4px solid var(--teal-700);color:var(--on-teal)}
+.site-footer .footer-name{color:var(--on-teal)}
+.site-footer .footer-sub,.footer-bottom p{color:var(--on-teal-soft)}
+.site-footer .footer-heading{color:var(--on-teal-soft)}
+.site-footer a{color:var(--on-teal)}
+.site-footer a:hover{color:var(--on-teal);text-decoration:underline;text-underline-offset:2px}
+.site-footer address a{color:var(--on-teal)}
+.footer-seal{background:#fff;border-radius:50%}
+.footer-bottom{border-top-color:var(--teal-300)}
+/* Dividers */
+.mobile-cta{border-top-color:var(--teal-200)}
+
+/* Focus rings: white on dark teal bands, teal everywhere else */
+:focus-visible{outline-color:var(--teal)}
+.site-footer :focus-visible,.ministry-bar a:focus-visible{outline-color:#fff}
+
+/* Ministry bar: teal #004c54 with white labels; shared type, hover and focus styles kept */
+.ministry-bar{background:var(--teal)}
+.ministry-bar a,.ministry-bar a span{color:#fff}
+@media print{
+  .ministry-bar{background:#004c54!important}
+  .ministry-bar a,.ministry-bar a span{color:#fff!important}
+  .site-footer{background:#fff;color:#000}
+  .site-footer a,.site-footer .footer-name,.site-footer .footer-sub,.site-footer .footer-heading,.footer-bottom p{color:#000!important}
+}
