@@ -22,3 +22,22 @@ The site had no print styles. A printed page included the sticky mobile action b
 
 ## Note
 Showing closed FAQ answers in print uses `::details-content`. Browsers that don't support it print the FAQ questions without their answers. The screen layout doesn't use this selector.
+
+## Merged main 48ebbc0, and excluded TBA-color.png from deploys
+- Merged `origin/main` at `48ebbc0` (PR #10, custom 404 page) into this branch with a merge commit.
+- **Conflict:** `css/styles.css`, at the end of the file. Both branches had added rules there: the print block on this branch, and `.not-found` from the 404 page on main.
+- **Resolution:** kept both, with the print block first and the `.not-found` rule after it. No rules were dropped.
+
+### TBA-color.png
+- Searched the repo for `TBA-color`. The only mention is a note in `CHANGES-academy-audit.md`. No HTML page, CSS, manifest or meta tag references it.
+- Added `TBA-color.png` to `.assetsignore`, as the Orchestrator approved. The file stays in the repo but is no longer uploaded.
+- Under `npx wrangler dev`, `/TBA-color.png` now returns 404 with the branded 404 page. The seal images still return 200.
+
+### Checks after the merge
+- `npm test`: all pass (JS syntax, html-validate, local links, 7/7 Playwright smoke tests, including `/404.html`).
+- Lighthouse, served by `wrangler dev`:
+  - `/`: mobile 100 / 100 / 100 / 100, desktop 100 / 100 / 100 / 100.
+  - `/404.html`: mobile 99 / 100 / 100 / 63, desktop 100 / 100 / 100 / 63. The SEO score is low only because of the page's intended `noindex`.
+- Print: the Chromium PDF (Letter) is 6 pages. The sticky bar and Menu are hidden, all six FAQ answers are printed, and the ministry bar stays teal with its logos visible. In WebKit and Firefox print media, the FAQ answers are visible and the bar is teal.
+- Screen display is unchanged in Chromium, WebKit and Firefox. At 390px the sticky bar and Menu button show, and a missing URL returns 404 with the branded page.
+- Output: `/workspace/tbc-orchestrator/reports/tba-shots/print-styles-v2/`.
