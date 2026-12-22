@@ -4,6 +4,25 @@ const { test, expect } = require("@playwright/test");
 
 const PAGES = ["/index.html", "/404.html"];
 
+// Row detection for the ministry bar: reads each bar link's offsetTop and returns
+// { rows, items, contentHeight, tallest }. One row means rows === 1 and the bar's
+// content height is no more than one item.
+async function measureBarRows(bar) {
+  const items = await bar.locator("a").evaluateAll((els) =>
+    els.map((el) => ({ top: el.offsetTop, height: el.offsetHeight, label: el.textContent.trim() }))
+  );
+  const box = await bar.evaluate((el) => {
+    const cs = getComputedStyle(el);
+    return { height: el.clientHeight, pad: parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) };
+  });
+  return {
+    rows: new Set(items.map((i) => i.top)).size,
+    items,
+    contentHeight: box.height - box.pad,
+    tallest: Math.max(...items.map((i) => i.height)),
+  };
+}
+
 test.describe("ministry bar stays on one row from 761 to 860px", () => {
   for (const width of [761, 780, 800, 820, 847, 860]) {
     test("bar is one row at " + width + "px", async ({ page }) => {
@@ -11,18 +30,30 @@ test.describe("ministry bar stays on one row from 761 to 860px", () => {
       await page.goto("/index.html");
       const bar = page.locator("nav.ministry-bar");
       await expect(bar.locator("a")).toHaveCount(3);
-      const items = await bar.locator("a").evaluateAll((els) =>
-        els.map((el) => ({ top: el.offsetTop, height: el.offsetHeight, label: el.textContent.trim() }))
-      );
-      const tops = new Set(items.map((i) => i.top));
-      expect(tops.size, "items on different rows at " + width + "px: " + JSON.stringify(items)).toBe(1);
+      const m = await measureBarRows(bar);
+      expect(m.rows, "items on different rows at " + width + "px: " + JSON.stringify(m.items)).toBe(1);
       // The bar is one row tall: its content height is no more than one item plus its vertical padding.
-      const box = await bar.evaluate((el) => {
-        const cs = getComputedStyle(el);
-        return { height: el.clientHeight, pad: parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) };
-      });
-      const tallest = Math.max(...items.map((i) => i.height));
-      expect(box.height - box.pad, "bar taller than one row at " + width + "px").toBeLessThanOrEqual(tallest + 1);
+      expect(m.contentHeight, "bar taller than one row at " + width + "px").toBeLessThanOrEqual(m.tallest + 1);
+    });
+  }
+
+  // Self-check: prove the row check can fail. Injects, in the page only, the bar CSS from before
+  // fix/bar-860 (mobile boxes only up to 760px, 3rem gap). Nothing is written to css/styles.css.
+  const OLD_BAR_CSS =
+    ".ministry-bar{gap:3rem!important}" +
+    "@media(min-width:761px){.ministry-bar{gap:3rem!important}.ministry-bar picture{width:240px!important;height:80px!important}}";
+  for (const width of [761, 800, 847]) {
+    test("self-check: forced wrap is detected at " + width + "px", async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/index.html");
+      const bar = page.locator("nav.ministry-bar");
+      await expect(bar.locator("a")).toHaveCount(3);
+      const before = await measureBarRows(bar);
+      expect(before.rows, "unmodified bar is one row at " + width + "px").toBe(1);
+      await page.addStyleTag({ content: OLD_BAR_CSS });
+      const after = await measureBarRows(bar);
+      expect(after.rows, "forced wrap detected at " + width + "px: " + JSON.stringify(after.items)).toBeGreaterThan(1);
+      expect(after.contentHeight, "forced wrap makes the bar taller than one row").toBeGreaterThan(after.tallest + 1);
     });
   }
 });
@@ -74,7 +105,24 @@ const CROSS_SITE = [
   ["YouTube", "https://www.youtube.com/@TBCWichita1"],
 ];
 
+// A skipped network check must not disappear silently in CI: emit a GitHub Actions warning
+// annotation, append a line to the job summary, and add a Playwright annotation.
+async function reportSkippedLinkCheck(name, reason) {
+  const fs = require("node:fs");
+  test.info().annotations.push({ type: "warning", description: reason });
+  if (process.env.GITHUB_ACTIONS === "true") {
+    const esc = (s) => String(s).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+    process.stdout.write("::warning title=Cross-site link check skipped::" + esc(reason) + "\n");
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "- :warning: **Cross-site link check skipped** (" + name + "): " + reason + "\n");
+    }
+  }
+}
+
 async function probe(request, url) {
+  if (process.env.TBA_SIMULATE_OFFLINE === "1") {
+    return { kind: "error", detail: "simulated offline (TBA_SIMULATE_OFFLINE=1)" };
+  }
   try {
     const res = await request.get(url, { maxRedirects: 10, timeout: 20_000 });
     const status = res.status();
@@ -109,12 +157,11 @@ test.describe("cross-site links resolve over the network", () => {
       }
       if (last.kind === "error") {
         const isOnline = await online(request);
-        test.skip(
-          true,
-          isOnline
-            ? "SKIPPED " + name + ": " + url + " could not be checked after 3 tries (" + last.detail + "); not a 404."
-            : "SKIPPED " + name + ": no network connection, " + url + " not checked (" + last.detail + ")."
-        );
+        const reason = isOnline
+          ? "SKIPPED " + name + ": " + url + " could not be checked after 3 tries (" + last.detail + "); not a 404."
+          : "SKIPPED " + name + ": no network connection, " + url + " not checked (" + last.detail + ").";
+        await reportSkippedLinkCheck(name, reason);
+        test.skip(true, reason);
       }
       expect(last.kind, name + ": " + last.detail).toBe("ok");
     });
