@@ -254,6 +254,10 @@ header nav a{display:inline-flex;align-items:center;min-height:44px}
 }
 .not-found{padding:64px 0} .not-found .lead a{text-decoration:underline;text-underline-offset:2px}
 
+/* Enroll / Schedule a tour call to action at the end of the Enrollment section */
+.inquiry-cta{margin-top:1.6rem;background:#fff;border-radius:18px;padding:1.3rem;border-left:4px solid var(--teal)}
+.inquiry-cta h3{margin:0 0 .3rem}
+.inquiry-cta p{margin:0;color:var(--muted)}
 /* Upcoming events: small link band to the church's public calendar */
 .events{padding:0 0 4rem}
 .events-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;background:#fff;border-radius:24px;padding:1.8rem}
