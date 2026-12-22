@@ -12,7 +12,7 @@ nav a{margin-left:1rem;color:var(--ink);font-weight:600}
 .hero{padding:5rem 0 4rem;background:linear-gradient(180deg,#fff,#f3f6f6)}
 .eyebrow{letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-size:.78rem;font-weight:700;margin:0 0 .6rem}
 h1,h2{font-family:var(--serif);line-height:.95;margin:0 0 .8rem;color:var(--ink)}
-h1{font-size:clamp(3rem,7vw,5.2rem);max-width:14ch}h2{font-size:clamp(2.1rem,4vw,3.1rem)}h3{margin:0 0 .4rem}
+h1{font-size:clamp(2.25rem,5vw,3.5rem);line-height:1.05;max-width:14ch}h2{font-size:clamp(1.75rem,3.5vw,2.5rem);line-height:1.1}h3{margin:0 0 .4rem}
 .lead{max-width:38rem;color:var(--muted);font-size:1.08rem}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}
 .band{background:#fff;padding:3.5rem 0}
@@ -46,20 +46,21 @@ section[id]{scroll-margin-top:6rem}
 .brand-logo{display:block;width:60px;height:60px}
 .site-header .header-inner{padding:1rem 0}
 @media(max-width:800px){.brand-logo{width:56px;height:56px}.site-header .header-inner{padding:.9rem 0}}
-@media(max-width:800px){.ministry-bar{gap:1.5rem 1rem}.ministry-bar picture{width:180px;height:60px}}
+@media(max-width:760px){.ministry-bar{gap:1.5rem 1rem}.ministry-bar picture{width:180px;height:60px}}
 /* Hero: seal beside the headline on desktop (220px), above it on mobile (180px). No filter on the seal. */
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3rem}
 .hero-logo{display:block}
 .hero-logo img{display:block;width:220px;height:220px}
-@media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:2rem}.hero-logo{order:-1}.hero-logo img{width:180px;height:180px}}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:2rem}}
+/* Phones (<=600px): the seal follows the headline and buttons, shown at 180px */
+@media(max-width:600px){.hero-logo img{width:180px;height:180px}}
 /* Enrollment and visit path (feat/enroll-visit-path) */
 .enroll{padding:3.5rem 0;background:#f7f7f7}
 .steps{list-style:none;counter-reset:step;margin:1.2rem 0 0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .steps li{counter-increment:step;background:#fff;border-radius:18px;padding:1.3rem;border-top:4px solid var(--teal)}
 .steps li::before{content:counter(step);display:inline-flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;margin-bottom:.7rem}
 .steps p{color:var(--muted);margin:.2rem 0 .6rem}
-.steps a,.contact a{text-decoration:underline;text-underline-offset:2px}
-.placeholder{display:inline-block;font-size:.9rem;font-style:italic;color:var(--ink);background:#fff6d6;border:1px dashed #8a6d1f;border-radius:8px;padding:.25rem .55rem;margin:.2rem 0 0}
+.steps a,.contact a,.academics article a,.facts a{text-decoration:underline;text-underline-offset:2px}
 .facts{margin-top:1.6rem;background:#fff;border-radius:18px;padding:1.3rem}
 .facts h3{margin-bottom:.6rem}
 .facts dl{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:0}
@@ -85,13 +86,10 @@ section[id]{scroll-margin-top:6rem}
   header nav a{padding:.35rem 0;min-height:44px;display:inline-flex;align-items:center}
   .hero{padding:1.5rem 0 2rem}
   .hero-grid{gap:1.25rem}
-  .hero-logo img{width:132px;height:132px}
   .hero .lead{margin-bottom:.6rem}
   .hero-actions{margin-top:.9rem}
 }
 @media(max-width:340px){
-  .hero-logo img{width:88px;height:88px}
-  h1{font-size:2.3rem}
   .hero-grid{gap:1rem}
 }
 /* Content structure (feat/content-structure) */

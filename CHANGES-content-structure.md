@@ -62,3 +62,28 @@ Still open from `feat/enroll-visit-path`:
 8. Application form and requirements
 9. Enrollment steps and required documents
 10. How visits and tours are scheduled
+
+## Pre-merge fixes (Design review, Dec 22)
+Rebased onto `origin/main` at `8392f17` (QA suite merged). The rebase was clean, with no conflicts.
+
+1. **Placeholder boxes removed.** All 11 visible yellow "[Details coming soon — confirm with Jacob]" boxes are gone, and so is the `.placeholder` CSS.
+   - **Academics, Program details:** the four boxes are replaced by one sentence: "For details about our curriculum, accreditation, class sizes and daily schedule, call (316) 348-0260 or email tbcwichita@gmail.com."
+   - **Enrollment details (grades, tuition, enrollment dates):** each now reads "Call (316) 348-0260 or email the office for current details."
+   - **Enrollment steps 3 and 4:** the "Application form:" and "Enrollment details:" boxes are removed. The existing visitor sentences stay.
+   - **FAQ:**
+     - "How do I schedule a visit?" and "How do I enroll?": the boxes are removed, and the existing answers stay.
+     - "What grades do you offer, and what is tuition?": now reads "Call or email the office for current grades, tuition and enrollment dates: (316) 348-0260 or tbcwichita@gmail.com."
+   - Each reminder stays as an HTML comment, `<!-- TODO(Jacob): ... -->`. No facts were invented.
+   - A grep for "confirm with Jacob", "coming soon", "TODO" and "placeholder" outside comments finds nothing. The only "Jacob" left in the visible source is inside the workers.dev URLs.
+2. **Seal on phones.** `.hero-logo { order: -1 }` is removed, so at 800px and below the headline and buttons come first and the seal follows. The seal is 180px at 600px and below. The 132px and 88px seal rules are deleted.
+   - The hero buttons sit above the sticky bar: bottom of the buttons vs top of the bar is 653 vs 752 at 320px, and 543 vs 775 at 390px.
+   - At 320px the 180px seal sits partly behind the sticky bar on the first screen. It is fully visible after a small scroll.
+3. **Ministry bar breakpoint** changed from 800px to 760px, matching the shared bar spec (180×60 boxes at 760px and below).
+4. **Type scale:** h1 is `clamp(2.25rem, 5vw, 3.5rem)` with line-height 1.05, and h2 is `clamp(1.75rem, 3.5vw, 2.5rem)` with line-height 1.1. The 2.3rem h1 override at 340px is removed so h1 follows the scale.
+5. **Alt text:** `alt=""` on the header brand seal, which sits beside the visible school name, and on the three ministry bar logos, which have visible labels. The hero seal keeps `alt="Temple Baptist Academy"`.
+
+### Checks after the fixes
+- `npm test` (includes the merged QA suite): all pass (JS syntax, html-validate, local links, 4/4 Playwright smoke tests).
+- Lighthouse: mobile 100 / 100 / 100 / 100, desktop 100 / 100 / 100 / 100.
+- Screenshots at 320, 390 and 1280px: `/workspace/tbc-orchestrator/reports/tba-shots/content-structure-v2/` (`top-*`, `full-*`, `academics-*`, `enroll-*`, `faq-*`, `bottom-*`).
+- Known issue carried over from before: at 320px the old stacked header nav runs about 16px past the right edge. The `feat/mobile-typography` Menu header replaces that nav.
