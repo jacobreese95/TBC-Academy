@@ -2,7 +2,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "tbc-academy",
   "compatibility_date": "2026-12-22",
-  "assets": { "directory": "./" },
+  "assets": { "directory": "./", "not_found_handling": "404-page" },
   "workers_dev": true,
   "preview_urls": false
 }

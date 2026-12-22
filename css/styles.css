@@ -252,3 +252,4 @@ header nav a{display:inline-flex;align-items:center;min-height:44px}
   /* keep the teal bar so the white ministry logos stay visible (the seal is never in the bar) */
   .ministry-bar{background:var(--teal)!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+.not-found{padding:64px 0} .not-found .lead a{text-decoration:underline;text-underline-offset:2px}
