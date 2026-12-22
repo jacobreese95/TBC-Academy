@@ -254,6 +254,12 @@ header nav a{display:inline-flex;align-items:center;min-height:44px}
 }
 .not-found{padding:64px 0} .not-found .lead a{text-decoration:underline;text-underline-offset:2px}
 
+/* Upcoming events: small link band to the church's public calendar */
+.events{padding:0 0 4rem}
+.events-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;background:#fff;border-radius:24px;padding:1.8rem}
+.events-inner p{margin:.3rem 0 0;color:var(--muted)}
+.events-inner h2{margin:0}
+@media(max-width:600px){.events{padding-bottom:48px}}
 /* Accessibility: contrast and focus, matching the main site's a11y/contrast-focus standard */
 /* --muted is now #516077 (was #5d7073): 5.96:1 on the #f7f7f7 page background, 6.38:1 on white, 5.87:1 on the #f3f6f6 hero */
 :focus-visible{border-radius:4px}
