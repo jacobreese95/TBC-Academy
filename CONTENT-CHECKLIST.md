@@ -99,4 +99,4 @@ Contact details used everywhere: (316) 348-0260 · tbcwichita@gmail.com · 11801
 - Now: the ministry bar background is teal **#004c54**, the Academy's main colour.
 - Needed: keep teal #004c54, or switch to the shared bar colour **#7a8fac**.
 - Example: "Keep #004c54" / "Switch to #7a8fac"
-- Answer: **Resolved (Dec 22, 2026): #7a8fac background with navy #0D1B40 labels, approved by Jacob.** Done on ux/bar-navy.
+- Answer: **Resolved (Dec 22, 2026): Academy bar is teal #004c54 with white labels, per Jacob on Dec 22 (overrides #7a8fac with navy labels).** Done on ux/teal-forward.
