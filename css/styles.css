@@ -238,3 +238,4 @@ header nav a{display:inline-flex;align-items:center;min-height:44px}
   .mobile-cta{gap:.5rem;padding-left:.6rem;padding-right:.6rem}
   .mobile-cta .btn{white-space:nowrap;padding-left:.5rem;padding-right:.5rem;font-size:.95rem}
 }
+.not-found{padding:64px 0} .not-found .lead a{text-decoration:underline;text-underline-offset:2px}
