@@ -46,7 +46,9 @@ section[id]{scroll-margin-top:6rem}
 .brand-logo{display:block;width:60px;height:60px}
 .site-header .header-inner{padding:1rem 0}
 @media(max-width:800px){.brand-logo{width:56px;height:56px}.site-header .header-inner{padding:.9rem 0}}
-@media(max-width:860px){.ministry-bar{gap:1.5rem 1rem}.ministry-bar picture{width:180px;height:60px}}
+@media(max-width:860px){.ministry-bar picture{width:180px;height:60px}}
+/* polish/bar-gap-760: the smaller bar gap applies only at 760px and below, matching the Main site and App. */
+@media(max-width:760px){.ministry-bar{gap:1.5rem 1rem}}
 /* Hero: seal beside the headline on desktop (220px), above it on mobile (180px). No filter on the seal. */
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3rem}
 .hero-logo{display:block}
