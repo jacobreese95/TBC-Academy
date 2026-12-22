@@ -36,3 +36,33 @@ This is Design Bot TOP5 item 4 for the Academy: "Below 800px the header stacks t
 - Lighthouse 13.9.1, served with `npx serve`, at `http://localhost:4180/`:
   - mobile: 100 / 100 / 100 / 100
   - desktop: 100 / 100 / 100 / 100
+
+## Fix: desktop nav no longer depends on `::details-content`
+
+The first version put the only header nav inside the `<details>` menu. On desktop it was kept visible with `.nav-menu::details-content`, a selector that older Safari and Firefox don't support. In those browsers the closed `<details>` would have hidden the desktop nav.
+
+### Change
+- The header now has two copies of the link list:
+  - A plain `<nav class="nav-desktop" aria-label="Primary">` for desktop.
+  - The `<details class="nav-menu">` Menu button, holding `<nav aria-label="Primary menu">`, for phones and tablets.
+- Above 800px, CSS shows the plain nav and hides the `<details>` menu. At 800px and below, it hides the plain nav and shows the Menu button.
+- The switch uses only `display` and media queries, so no newer CSS is involved. The `::details-content` rule is gone.
+- Each list is its own labelled `<nav>` landmark. Only one is visible at any width, because the other is `display:none` and so hidden from screen readers too.
+- The look is unchanged at every width.
+
+### Test change
+- `tests/smoke.spec.js`: the two "nav link jumps to its section" tests now click `header nav a[href="#…"]:visible`. With two copies of the link list, the old selector matched two elements and failed Playwright's strict mode. `qa/test-suite` is untouched.
+
+### Cross-browser checks
+Playwright Chromium 161, WebKit 27.2 and Firefox 162.0.1. WebKit and Firefox were installed for this check, along with WebKit's system libraries.
+- **1280px, all three browsers:** the desktop nav is visible with all 8 links, and the Menu button is hidden. Clicking Visit jumps to `#visit`, and the section is in view.
+- **390px, all three browsers:** the desktop nav is hidden, the Menu button shows, and the seal is 56px. The menu is closed at first. Tapping Menu opens it with all 8 links (About, Academics, Enrollment, Visit, FAQ, Contact, Church, Ask about enrollment). Tapping FAQ jumps to `#faq`, and the section is in view.
+- **320, 360, 414, 768, 800, 801 and 1280px, all three browsers:** the menu shows up to 800px and the desktop nav from 801px. No horizontal overflow.
+- No page or console errors in any browser.
+- Screenshots: `/workspace/tbc-orchestrator/reports/tba-shots/mobile-typography/cross-browser/`, named `{chromium,webkit,firefox}-{1280-top,390-top,390-menu-open}.png`.
+
+### Checks after the fix
+- `npm test`: all pass (JS syntax, html-validate, local links, 4/4 Playwright smoke tests).
+- Lighthouse, served with `npx serve`:
+  - mobile: 100 / 100 / 100 / 100
+  - desktop: 100 / 100 / 100 / 100

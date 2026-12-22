@@ -217,10 +217,12 @@ body{font-size:1rem;line-height:1.55}
 header nav a,.ministry-bar a,.mobile-cta a{min-height:44px}
 .steps a,.contact a,.visit-directions a,.faq details>p>a:only-child,.faq details>p>a:first-child{display:inline-flex;align-items:center;min-height:44px}
 .faq details>p a{display:inline-flex;align-items:center;min-height:44px}
-/* Desktop (> 800px): keep the nav visible even though the no-JS <details> menu is closed */
+/* Desktop (> 800px): the plain <nav class="nav-desktop"> is always shown; the <details> mobile menu is hidden.
+   No ::details-content, so older Safari and Firefox show the desktop nav too. */
+.nav-desktop{display:none}
 @media(min-width:801px){
-  .nav-menu::details-content{content-visibility:visible;display:block}
-  .nav-toggle{display:none}
+  .nav-desktop{display:block}
+  .nav-menu{display:none}
 }
 /* Tap targets: short nav labels also get a minimum width of 44px */
 header nav a,.site-footer a,.ministry-bar a{min-width:44px;justify-content:center}
