@@ -13,7 +13,7 @@ This is Design Bot TOP5 item 4 for the Academy: "Below 800px the header stacks t
 - The Church link, which was hidden from the header nav on phones, is back in the menu.
 - Above 800px the desktop nav is unchanged. The closed `<details>` is forced visible with `.nav-menu::details-content{content-visibility:visible}`.
 - Header height below 800px dropped from about 144–146px to 76px (81px at 360px, 98px at 320px). The anchor offset for sections (`scroll-margin-top`) is now 5.5rem below 800px.
-- Known limitation: without JavaScript, the menu stays open after a link is tapped until the visitor taps Menu again. See `menu-faq-*.png`.
+- ~~Known limitation: without JavaScript, the menu stays open after a link is tapped until the visitor taps Menu again.~~ **Fixed**, see "Menu closes after a link tap" below.
 
 ### Fluid type scale
 - Hero h1: `clamp(2.5rem,6vw,4.5rem)`, line-height 1.0. This replaces `clamp(3rem,7vw,5.2rem)` and the 2.3rem override at 320px.
@@ -66,3 +66,37 @@ Playwright Chromium 161, WebKit 27.2 and Firefox 162.0.1. WebKit and Firefox wer
 - Lighthouse, served with `npx serve`:
   - mobile: 100 / 100 / 100 / 100
   - desktop: 100 / 100 / 100 / 100
+
+
+## Rebased onto the fixed stack, plus menu close (Dec 22)
+Rebased onto `feat/footer-crosslinks` at `68b11f7`, which sits on `feat/content-structure` at `747373f` (rebased onto main `8392f17`).
+
+### Conflicts
+- Both mobile-typography commits conflicted in `index.html`, on the header brand line. The content-structure fixes changed the brand seal to `alt=""`, while this branch added the `<details>` menu, and later the desktop `<nav>`, right after it.
+- Resolution: kept `alt=""` and kept this branch's menu markup.
+
+### Pre-merge fixes carried through
+- **Hero h1:** this branch's later rule `h1{font-size:clamp(2.5rem,6vw,4.5rem)}` would have overridden the shared scale. It is now `clamp(2.25rem, 5vw, 3.5rem)` with line-height 1.05. h2 stays `clamp(1.75rem, 3.5vw, 2.5rem)`.
+- **Seal:** no 132px or 88px seal rules, and no `order: -1`. On phones the 180px seal follows the headline and buttons.
+- **Ministry bar breakpoint:** 760px. The mobile header's own 800px menu breakpoint is unchanged.
+- **Placeholders:** none visible. **Alt text:** the fixes are kept.
+
+### Menu closes after a link tap (fixed)
+- New `js/menu.js` (16 lines, vanilla JS, no dependencies), loaded with `<script src="js/menu.js" defer>`.
+- Tapping a link inside the mobile `<details>` menu removes its `open` attribute, so the menu closes.
+- Escape closes the open menu and returns focus to the Menu button.
+- Without JavaScript the menu still works; it just stays open after a tap, as before.
+- New Playwright checks in `tests/smoke.spec.js`, at a 390px viewport:
+  - the menu closes after a link tap and the FAQ section is in view;
+  - Escape closes the menu and focus returns to the Menu button.
+
+### Checks
+- `npm test`: all pass (JS syntax 9/9, html-validate, local links, 6/6 Playwright smoke tests).
+- Lighthouse: mobile 100 / 100 / 100 / 100, desktop 100 / 100 / 100 / 100.
+- Cross-browser, in Playwright Chromium 161, WebKit 27.2 and Firefox 162.0.1:
+  - **1280px:** the desktop nav is visible with 8 links, the Menu button is hidden, and the Visit link jumps to #visit.
+  - **390px and 320px:** the Menu button shows, the header seal is 56px, and the menu opens with 8 links.
+  - Escape closes the menu and returns focus to the button. Tapping FAQ jumps to #faq and closes the menu.
+  - No horizontal overflow and no console errors.
+  - The hero buttons sit above the sticky bar: 569 vs 752 at 320px, and 439 vs 775 at 390px.
+- Screenshots: `/workspace/tbc-orchestrator/reports/tba-shots/mobile-typography/cross-browser-v2/`.
