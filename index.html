@@ -56,7 +56,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="index.html"><picture><source type="image/webp" srcset="img/logo/tba-seal-256.webp"><img class="brand-logo" src="img/logo/tba-seal-256.png" alt="" width="256" height="256" decoding="async"></picture><span>Temple Baptist Academy<small>Wichita, Kansas</small></span></a>
-    <nav aria-label="Primary">
+    <nav class="nav-desktop" aria-label="Primary">
       <a href="#about">About</a>
       <a href="#academics">Academics</a>
       <a href="#enroll">Enrollment</a>
@@ -66,6 +66,19 @@
       <a class="nav-church" href="https://tbc-website.jacobreese95.workers.dev/">Church</a>
       <a class="btn" href="#enroll">Ask about enrollment</a>
     </nav>
+    <details class="nav-menu">
+    <summary class="nav-toggle"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</summary>
+    <nav aria-label="Primary menu">
+      <a href="#about">About</a>
+      <a href="#academics">Academics</a>
+      <a href="#enroll">Enrollment</a>
+      <a href="#visit">Visit</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-church" href="https://tbc-website.jacobreese95.workers.dev/">Church</a>
+      <a class="btn" href="#enroll">Ask about enrollment</a>
+    </nav>
+    </details>
   </div>
 </header>
 <main id="main" tabindex="-1">
@@ -261,5 +274,6 @@
   <a class="btn btn-secondary" href="tel:+13163480260" aria-label="Call (316) 348-0260">Call</a>
   <a class="btn" href="#visit">Schedule a Visit</a>
 </nav>
+<script src="js/menu.js" defer></script>
 </body>
 </html>

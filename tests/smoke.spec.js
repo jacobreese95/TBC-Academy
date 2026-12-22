@@ -16,9 +16,34 @@ test.describe("TBC-Academy key elements", () => {
   for (const id of ["about", "visit"]) {
     test(`nav link #${id} jumps to its section`, async ({ page }) => {
       await page.goto("/index.html");
-      await page.locator(`header nav a[href="#${id}"]`).click();
+      await page.locator(`header nav a[href="#${id}"]:visible`).click();
       await expect(page).toHaveURL(new RegExp(`#${id}$`));
       await expect(page.locator(`section#${id}`)).toBeInViewport();
     });
   }
+});
+
+test.describe("mobile header menu", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("menu closes after a link inside it is tapped", async ({ page }) => {
+    await page.goto("/index.html");
+    const menu = page.locator("details.nav-menu");
+    await page.locator("summary.nav-toggle").click();
+    await expect(menu).toHaveAttribute("open", "");
+    await menu.locator('nav a[href="#faq"]').click();
+    await expect(page).toHaveURL(/#faq$/);
+    await expect(menu).not.toHaveAttribute("open", "");
+    await expect(page.locator("section#faq")).toBeInViewport();
+  });
+
+  test("Escape closes the open menu and returns focus to the Menu button", async ({ page }) => {
+    await page.goto("/index.html");
+    const menu = page.locator("details.nav-menu");
+    await page.locator("summary.nav-toggle").click();
+    await expect(menu).toHaveAttribute("open", "");
+    await page.keyboard.press("Escape");
+    await expect(menu).not.toHaveAttribute("open", "");
+    await expect(page.locator("summary.nav-toggle")).toBeFocused();
+  });
 });
