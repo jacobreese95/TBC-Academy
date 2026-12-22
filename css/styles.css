@@ -301,3 +301,12 @@ article,.steps li,.facts,.inquiry-cta,.visit-card,.events-inner{border-radius:va
 @media print{article,.steps li,.facts,.inquiry-cta,.visit-card,.events-inner,.faq details{box-shadow:none}}
 /* Keep the hero as it is: hero buttons keep their previous size, so on phones they still stack and the seal stays put when the web font loads. */
 .hero .btn{padding:.85rem 1.2rem;font-weight:700;font-size:1rem}
+/* ux/bar-navy: shared ministry bar style, approved by Jacob Dec 22. Bar background #7a8fac (was teal #004c54); labels navy #0D1B40 (5.09:1).
+   The Academy has no .label class: the labels are the <span> inside each .ministry-bar link, styled through the link. */
+.ministry-bar{background:#7a8fac}
+.ministry-bar a,.ministry-bar a span{color:#0D1B40;font-weight:700;font-size:15.2px;text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:860px){.ministry-bar a,.ministry-bar a span{font-size:14px}}
+.ministry-bar a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.ministry-bar a:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
+/* Print: use the same bar background so the navy labels stay readable (navy on teal is 1.73:1). */
+@media print{.ministry-bar{background:#7a8fac!important}}
