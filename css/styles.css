@@ -232,3 +232,9 @@ header nav a{display:inline-flex;align-items:center;min-height:44px}
   .brand{gap:.6rem}
   .brand span{font-size:clamp(.88rem,3.6vw,1.05rem)}
 }
+/* 320px phones: "Schedule a Visit" wrapped onto two lines in the sticky action bar, making it 92px tall.
+   Keep both labels on one line with nowrap and slightly tighter padding and gap, so the bar is about 69px like at 360px. */
+@media(max-width:340px){
+  .mobile-cta{gap:.5rem;padding-left:.6rem;padding-right:.6rem}
+  .mobile-cta .btn{white-space:nowrap;padding-left:.5rem;padding-right:.5rem;font-size:.95rem}
+}
