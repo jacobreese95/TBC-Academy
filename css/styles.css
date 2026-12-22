@@ -272,3 +272,32 @@ summary:focus-visible,.nav-toggle:focus-visible{border-radius:10px}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
 }
+
+/* Visual flow (polish/visual-flow): card, button and section tokens from the main site (TBC-Website css/styles.css) */
+:root{
+  --radius:18px;                              /* main site :root --radius (css/styles.css line 22) */
+  --shadow:0 16px 40px rgba(64,64,64,.12);    /* main site :root --shadow (line 21) */
+  --border:rgba(122,143,172,.35);             /* main site :root --border (line 20) */
+  --section-y:3.25rem;                        /* main site :root --section-y (line 284), 52px at every width */
+}
+/* Section rhythm: one spacing value for every content section, as on the main site (section, lines 85 and 295).
+   The hero keeps its own spacing so the phone hero stays compact above the sticky bar. */
+main>section[id]{padding:var(--section-y) 0}
+.events{padding:var(--section-y) 0}
+@media(max-width:600px){main>section[id],.events{padding:var(--section-y) 0}}
+/* Cards: main site .card (line 89): 18px radius, 1px border, shared shadow */
+article,.steps li,.facts,.inquiry-cta,.visit-card,.events-inner{border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow)}
+.inquiry-cta{border-left:4px solid var(--teal)}
+.steps li{border-top:4px solid var(--teal)}
+.faq details{box-shadow:var(--shadow)}
+/* Buttons: main site .btn (lines 57-59): padding, pill radius, hover lift, press feedback.
+   Weight 600 instead of the main site's 650, as the main site itself does for its header button (line 341), because only 400-700 are loaded. */
+.btn{padding:.9rem 1.3rem;border-radius:999px;font-weight:600;font-size:.95rem;justify-content:center;gap:.4rem;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:not(.btn-secondary){box-shadow:0 10px 24px rgba(0,76,84,.22)}
+/* Section next step */
+.section-next{margin:1.6rem 0 0}
+@media print{article,.steps li,.facts,.inquiry-cta,.visit-card,.events-inner,.faq details{box-shadow:none}}
+/* Keep the hero as it is: hero buttons keep their previous size, so on phones they still stack and the seal stays put when the web font loads. */
+.hero .btn{padding:.85rem 1.2rem;font-weight:700;font-size:1rem}
