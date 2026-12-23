@@ -4,7 +4,7 @@ const path = require("node:path");
 const { test, expect } = require("@playwright/test");
 
 const ROOT = path.join(__dirname, "..");
-const PAGES = ["/index.html", "/404.html"];
+const PAGES = ["/index.html", "/404.html", "/thank-you.html"];
 
 function givingConstant() {
   const src = fs.readFileSync(path.join(ROOT, "js", "giving.js"), "utf8");

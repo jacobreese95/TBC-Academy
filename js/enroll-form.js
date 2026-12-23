@@ -6,6 +6,7 @@
 // index.html. A test checks that the two match. See CONTENT-CHECKLIST.md, "Inquiry form recipient".
 (function () {
   var INQUIRY_RECIPIENT = "pleasedontbeshy@gmail.com"; // School administrator's address
+  var TIMEOUT_MS = 15000;
 
   var form = document.getElementById("inquiry-form");
   if (!form) return;
@@ -18,10 +19,14 @@
   var soon = document.getElementById("inquiry-soon");
   var submit = form.querySelector(".inquiry-submit");
 
-  var active = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(INQUIRY_RECIPIENT);
+  // Use the recipient directly (literal "@", matching FormSubmit's docs and the main site's visit form).
+  var actionUrl = "https://formsubmit.co/" + INQUIRY_RECIPIENT;
+  var ajaxUrl = "https://formsubmit.co/ajax/" + INQUIRY_RECIPIENT;
+
+  var active = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(INQUIRY_RECIPIENT) || /^[a-f0-9]{16,}$/i.test(INQUIRY_RECIPIENT);
   form.setAttribute("data-recipient", active ? INQUIRY_RECIPIENT : "");
   if (active) {
-    form.setAttribute("action", "https://formsubmit.co/" + encodeURIComponent(INQUIRY_RECIPIENT));
+    form.setAttribute("action", actionUrl);
     submit.disabled = false;
     if (soon) soon.hidden = true;
     form.removeAttribute("aria-describedby");
@@ -30,6 +35,23 @@
     form.removeAttribute("action");
     submit.disabled = true;
   }
+
+  // Keep _next pointing to this origin's /thank-you.html so standard POST fallback and no-JS POST
+  // return to our on-site thank-you page on workers.dev, localhost, or a future custom domain.
+  function ensureNextField() {
+    var nextInput = form.querySelector('input[name="_next"]');
+    if (!nextInput) {
+      nextInput = document.createElement("input");
+      nextInput.type = "hidden";
+      nextInput.name = "_next";
+      form.insertBefore(nextInput, form.firstChild);
+    }
+    if (window.location.origin && /^https?:/i.test(window.location.origin)) {
+      nextInput.value = window.location.origin + "/thank-you.html";
+    }
+    return nextInput;
+  }
+  ensureNextField();
 
   // Child rows: renumber legends, labels, ids and field names after any add or remove.
   function rows() { return Array.prototype.slice.call(children.querySelectorAll(".child-row")); }
@@ -133,31 +155,109 @@
     return firstBad;
   }
 
+  // Mobile Safari bfcache: if the user hits Back after a standard POST, never leave the button stuck disabled.
+  var inFlight = false;
+  var fellBack = false;
+  window.addEventListener("pageshow", function () {
+    inFlight = false;
+    fellBack = false;
+    if (active) submit.disabled = false;
+  });
+
+  function isFormSubmitSuccess(payload) {
+    return Boolean(payload && (payload.success === true || payload.success === "true"));
+  }
+  function isActivationMessage(msg) {
+    return /activat|actived/i.test(String(msg || ""));
+  }
+  function showPhoneError() {
+    submit.disabled = false;
+    status.textContent = "Sorry, your inquiry could not be sent. Please call (316) 348-0260.";
+  }
+
+  // Standard HTML POST fallback: runs at most once per submit attempt so it cannot loop.
+  function fallbackToStandardPost(statusText) {
+    if (fellBack) {
+      showPhoneError();
+      return;
+    }
+    fellBack = true;
+    inFlight = false;
+    if (statusText) status.textContent = statusText;
+    form.setAttribute("action", actionUrl);
+    ensureNextField();
+    try {
+      HTMLFormElement.prototype.submit.call(form);
+    } catch (err) {
+      console.warn("Enrollment inquiry standard POST fallback failed:", err);
+      showPhoneError();
+    }
+  }
+
   form.addEventListener("submit", function (e) {
     if (!active) { e.preventDefault(); return; }
+    if (inFlight) { e.preventDefault(); return; }
     var bad = validate();
     if (bad) { e.preventDefault(); bad.focus(); return; }
-    if (!window.fetch || !window.FormData) return; // no fetch: plain POST to FormSubmit
+    if (!window.fetch || !window.FormData) {
+      ensureNextField();
+      return; // no fetch: plain POST to FormSubmit
+    }
     e.preventDefault();
+    inFlight = true;
     submit.disabled = true;
     status.textContent = "Sending…";
+
     var data = {};
     new FormData(form).forEach(function (v, k) { data[k] = v; });
-    fetch("https://formsubmit.co/ajax/" + encodeURIComponent(INQUIRY_RECIPIENT), {
+
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = controller ? window.setTimeout(function () { controller.abort(); }, TIMEOUT_MS) : null;
+    var opts = {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(data)
-    }).then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
-    }).then(function () {
-      form.hidden = true;
-      status.textContent = "";
-      thanks.hidden = false;
-      thanks.focus();
-    }).catch(function () {
-      submit.disabled = false;
-      status.textContent = "Sorry, your inquiry could not be sent. Please call (316) 348-0260 or email tbcwichita@gmail.com.";
+    };
+    if (controller) opts.signal = controller.signal;
+
+    fetch(ajaxUrl, opts).then(function (r) {
+      if (!r.ok) {
+        var err = new Error("HTTP " + r.status);
+        err.kind = "http";
+        throw err;
+      }
+      return r.text().then(function (txt) {
+        try {
+          return JSON.parse(txt);
+        } catch (parseErr) {
+          var err = new Error("Invalid JSON response");
+          err.kind = "json";
+          throw err;
+        }
+      });
+    }).then(function (payload) {
+      if (timer) window.clearTimeout(timer);
+      inFlight = false;
+      if (isFormSubmitSuccess(payload)) {
+        form.hidden = true;
+        status.textContent = "";
+        thanks.hidden = false;
+        thanks.focus();
+        return;
+      }
+      var msg = payload && payload.message ? String(payload.message) : "Submission was not accepted.";
+      if (isActivationMessage(msg)) {
+        console.info("Enrollment inquiry (FormSubmit activation):", msg);
+        fallbackToStandardPost("Thanks! The school will receive this shortly.");
+        return;
+      }
+      console.warn("Enrollment inquiry (FormSubmit rejected):", msg);
+      fallbackToStandardPost("Sending your inquiry…");
+    }).catch(function (err) {
+      if (timer) window.clearTimeout(timer);
+      inFlight = false;
+      console.warn("Enrollment inquiry AJAX error:", err && err.message ? err.message : err);
+      fallbackToStandardPost("Sending your inquiry…");
     });
   });
 })();

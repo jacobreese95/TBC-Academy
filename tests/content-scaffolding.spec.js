@@ -5,14 +5,14 @@ const { test, expect } = require("@playwright/test");
 const PLACEHOLDER = /placeholder|\bTBD\b|coming soon|lorem/i;
 
 test.describe("content scaffolds", () => {
-  for (const path of ["/index.html", "/404.html"]) {
+  for (const path of ["/index.html", "/404.html", "/thank-you.html"]) {
     test("normal page shows no placeholder text on " + path, async ({ page }) => {
       await page.goto(path);
       const visible = await page.evaluate(() => document.body.innerText);
       expect(visible, "visible placeholder text on " + path).not.toMatch(PLACEHOLDER);
       await expect(page.locator(".content-scaffold")).toHaveCount(0);
       await expect(page.locator(".preview-banner")).toHaveCount(0);
-      expect(await page.locator("meta[name=robots]").count(), "no robots noindex on the normal page").toBe(path === "/404.html" ? 1 : 0);
+      expect(await page.locator("meta[name=robots]").count(), "no robots noindex on the normal page").toBe(path === "/index.html" ? 0 : 1);
     });
   }
 

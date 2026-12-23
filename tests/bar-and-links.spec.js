@@ -2,7 +2,7 @@
 // Added on test/bar-and-links. Follows the conventions of tests/smoke.spec.js (CommonJS, @playwright/test).
 const { test, expect } = require("@playwright/test");
 
-const PAGES = ["/index.html", "/404.html"];
+const PAGES = ["/index.html", "/404.html", "/thank-you.html"];
 
 // Row detection for the ministry bar: reads each bar link's offsetTop and returns
 // { rows, items, contentHeight, tallest }. One row means rows === 1 and the bar's
