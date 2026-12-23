@@ -8,7 +8,7 @@ const path = require("node:path");
 
 const ROOT = path.join(__dirname, "..");
 const BASE = "https://tbc-academy.jacobreese95.workers.dev";
-const IMAGE = BASE + "/img/logo/tba-seal-1024.png";
+const IMAGE = BASE + "/img/share/tba-share-1200x630.png"; // 1200x630 share card (seo/share-card-1200)
 const PAGES = [
   ["index", "/index.html"],
   ["thank-you", "/thank-you.html"],
@@ -34,7 +34,7 @@ test("home page has a canonical link and og:url on the workers.dev address", asy
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 });
 
-test("the share image exists and is 1024x1024", async ({ request }) => {
+test("the square seal used before the share card is still 1024x1024", async ({ request }) => {
   const res = await request.get("/img/logo/tba-seal-1024.png");
   expect(res.status()).toBe(200);
   const buf = await res.body();
