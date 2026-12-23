@@ -410,3 +410,23 @@ header nav a[aria-current]{color:var(--teal);text-decoration:underline;text-unde
    Give them a 24px-tall tap area (WCAG 2.2 target size minimum) without changing the line spacing. */
 #academics article p a[href^="tel:"],#academics article p a[href^="mailto:"],.facts dd a,.not-found .lead a{display:inline-block;min-height:24px;line-height:24px}
 @media print and (max-width:600px){.ministry-bar{padding-bottom:1.8rem}}
+
+/* content/scaffolding: review-only preview of content scaffolds (?preview=content).
+   Scaffolds are inside <template> elements, so none of these styles apply on the normal page. */
+.preview-banner{background:var(--teal);color:#fff;font-weight:700;text-align:center;padding:.6rem 1rem;border-bottom:3px dashed #fff}
+.content-scaffold{border:2px dashed var(--teal);border-radius:12px;background:#fff;color:var(--ink);padding:.8rem 1rem;margin:.8rem 0}
+.scaffold-label{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 .4rem}
+.scaffold-value{color:var(--ink)}
+.scaffold-note{color:var(--muted);font-size:.9rem;margin:.3rem 0 0}
+.scaffold-facts{display:grid;gap:.5rem;margin:.6rem 0 0}
+.scaffold-facts dt{font-weight:700;color:var(--teal)}
+.scaffold-facts dd{margin:0}
+.scaffold-list{margin:.3rem 0 0;padding-left:1.2rem}
+.photo-band{border:0;background:transparent;padding:0;margin:0}
+.photo-band .container{padding:1.5rem 0}
+.photo-slot{aspect-ratio:3/1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:3px dashed var(--teal);border-radius:18px;background:var(--teal-100);padding:1rem}
+.domain-note{background:var(--teal-50)}
+#giving-slot{border-color:#fff;background:transparent;color:#fff}
+#giving-slot .scaffold-value{color:#fff}
+#giving-slot .scaffold-label{color:var(--on-teal-soft)}
+.scaffold-give{background:transparent;color:#fff;border:2px dashed #fff;cursor:default}

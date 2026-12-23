@@ -27,6 +27,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <!-- TODO(Jacob) item 12: Academy domain. Templates only; nothing below is active until the domain is chosen.
+       Replace DOMAIN with the bare domain (for example tba-example.org), then uncomment.
+  <link rel="canonical" href="https://DOMAIN/">
+  <meta property="og:url" content="https://DOMAIN/">
+  <meta property="og:image" content="https://DOMAIN/img/logo/tba-seal-1024.png">
+  <meta name="twitter:image" content="https://DOMAIN/img/logo/tba-seal-1024.png">
+       Also update "url" and "logo" in the structured data below, and add sitemap.xml and robots.txt
+       (templates: CONTENT-CHECKLIST.md, item 12). -->
   <!-- Structured data. "url" and the absolute logo URL use the current workers.dev address and will change once the Academy domain is chosen. -->
   <script type="application/ld+json">
   {
@@ -99,6 +107,10 @@
       <picture class="hero-logo"><source type="image/webp" srcset="img/logo/tba-seal-384.webp 384w, img/logo/tba-seal-512.webp 512w" sizes="(max-width: 800px) 180px, 220px"><img src="img/logo/tba-seal-384.png" alt="Temple Baptist Academy" width="512" height="512" decoding="async"></picture>
     </div>
   </section>
+  <!-- TODO(Jacob) item 11: photo band. Scaffold photo-band is a <template>, so visitors never see it. Preview: ?preview=content -->
+  <template data-scaffold="photo-band" data-item="11"><section class="photo-band content-scaffold" id="photo-band" aria-label="Photo band placeholder"><div class="container"><div class="photo-slot"><p class="scaffold-label">Placeholder &middot; item 11: photo band</p><p class="scaffold-value">photo, landscape, at least 1600 px wide (banner about 3:1, for example 1920&times;640; feature photo about 16:9, for example 1600&times;900)</p><p class="scaffold-note">Alt text: one short sentence describing the photo. Only photos where the people shown (and parents of minors) agreed.</p></div></div></section></template>
+  <!-- TODO(Jacob) item 12: domain-dependent tags. Preview note only. -->
+  <template data-scaffold="domain-note" data-item="12"><section class="domain-note content-scaffold" id="domain-note" aria-label="Domain placeholder"><div class="container"><p class="scaffold-label">Placeholder &middot; item 12: Academy domain</p><p class="scaffold-value">the Academy domain. Once chosen: canonical link, og:url, absolute og:image and twitter:image, structured-data url and logo, sitemap.xml and robots.txt.</p></div></section></template>
   <section id="about" class="band" aria-labelledby="about-title">
     <div class="container">
       <p class="eyebrow">About &amp; mission</p>
@@ -119,7 +131,8 @@
         <article><h3>Bible at the center</h3><p>Students learn the priority of God’s Word alongside a strong academic foundation.</p></article>
         <article>
           <h3>Program details</h3>
-          <!-- TODO(Jacob): curriculum used, accreditation (if any), typical class sizes, and the school day/year schedule -->
+          <!-- TODO(Jacob) items 1-4: curriculum used, accreditation (if any), typical class sizes, and the school day/year schedule. Scaffold program-details (template). -->
+          <template data-scaffold="program-details" data-item="1-4"><dl class="scaffold-facts content-scaffold" id="program-details"><div id="scaffold-curriculum"><dt>Curriculum</dt><dd><span class="scaffold-value">item 1, curriculum name, for example &ldquo;Abeka&rdquo;</span></dd></div><div id="scaffold-accreditation"><dt>Accreditation</dt><dd><span class="scaffold-value">item 2, accrediting body, or &ldquo;not accredited&rdquo;</span></dd></div><div id="scaffold-class-size"><dt>Class sizes</dt><dd><span class="scaffold-value">item 3, typical or maximum class size</span></dd></div><div id="scaffold-schedule"><dt>Daily schedule</dt><dd><span class="scaffold-value">item 4, school hours, days, and school year dates</span></dd></div></dl></template>
           <p>For details about our curriculum, accreditation, class sizes and daily schedule, call <a href="tel:+13163480260">(316) 348-0260</a> or email <a href="mailto:tbcwichita@gmail.com?subject=Academy%20program%20question">tbcwichita@gmail.com</a>.</p>
         </article>
       </div>
@@ -138,27 +151,33 @@
         <li>
           <h3>Visit or tour</h3>
           <p>Come see the school on the Temple Baptist Church campus at 11801 E Lincoln St. <a href="#visit">Plan a visit</a>.</p>
-          <!-- TODO(Jacob): confirm how visits/tours are scheduled (by appointment? set times?) -->
+          <!-- TODO(Jacob) item 5: confirm how visits/tours are scheduled (by appointment? set times?). Scaffold scaffold-tours-step (template). -->
+          <template data-scaffold="scaffold-tours-step" data-item="5"><div class="content-scaffold" id="scaffold-tours-step"><p class="scaffold-label">Placeholder &middot; item 5: how visits and tours are scheduled</p><p><span class="scaffold-value">by appointment, set tour times, or open house dates</span></p></div></template>
         </li>
         <li>
           <h3>Application</h3>
           <p>Ask the office about the application by phone or email.</p>
-          <!-- TODO(Jacob): provide the application form (link or download) and any application requirements -->
+          <!-- TODO(Jacob) item 6: provide the application form (link or download) and any application requirements. Scaffold scaffold-application (template). -->
+          <template data-scaffold="scaffold-application" data-item="6"><div class="content-scaffold" id="scaffold-application"><p class="scaffold-label">Placeholder &middot; item 6: application steps and requirements</p><ol class="scaffold-list"><li><span class="scaffold-value">step 1, how to get the application (link or PDF)</span></li><li><span class="scaffold-value">step 2</span></li><li><span class="scaffold-value">requirements, for example interview or references</span></li></ol></div></template>
         </li>
         <li>
           <h3>Enrollment</h3>
           <p>Complete enrollment with the office.</p>
-          <!-- TODO(Jacob): provide enrollment steps, required documents, and enrollment dates -->
+          <!-- TODO(Jacob) item 7: provide enrollment steps and required documents (item 10: enrollment dates). Scaffolds scaffold-enrollment, scaffold-documents (template). -->
+          <template data-scaffold="scaffold-enrollment" data-item="7"><div class="content-scaffold" id="scaffold-enrollment"><p class="scaffold-label">Placeholder &middot; item 7: enrollment steps and required documents</p><p><span class="scaffold-value">item 7, what families do after acceptance</span></p><ul class="scaffold-list" id="scaffold-documents"><li><span class="scaffold-value">required document 1, for example birth certificate</span></li><li><span class="scaffold-value">required document 2, for example immunization records</span></li><li><span class="scaffold-value">required document 3, for example previous report cards</span></li></ul></div></template>
         </li>
       </ol>
       <div class="facts">
         <h3>Enrollment details</h3>
         <dl>
-          <!-- TODO(Jacob): grades offered -->
+          <!-- TODO(Jacob) item 8: grades offered. Scaffold scaffold-grades (template) replaces the dd text. -->
+          <template data-scaffold="scaffold-grades" data-item="8"><div class="content-scaffold" id="scaffold-grades"><p class="scaffold-label">Placeholder &middot; item 8: grades offered</p><p><span class="scaffold-value">item 8, grade range, for example &ldquo;Kindergarten through 8th grade&rdquo;</span></p></div></template>
           <div><dt>Grades offered</dt><dd>Call <a href="tel:+13163480260">(316) 348-0260</a> or email <a href="mailto:tbcwichita@gmail.com?subject=Academy%20enrollment%20question">the office</a> for current details.</dd></div>
-          <!-- TODO(Jacob): tuition and fees -->
+          <!-- TODO(Jacob) item 9: tuition and fees. Scaffold scaffold-tuition (template) replaces the dd text. -->
+          <template data-scaffold="scaffold-tuition" data-item="9"><div class="content-scaffold" id="scaffold-tuition"><p class="scaffold-label">Placeholder &middot; item 9: tuition</p><p><span class="scaffold-value">item 9, yearly tuition per grade level, fees, discounts, payment plans</span></p></div></template>
           <div><dt>Tuition</dt><dd>Call <a href="tel:+13163480260">(316) 348-0260</a> or email <a href="mailto:tbcwichita@gmail.com?subject=Academy%20enrollment%20question">the office</a> for current details.</dd></div>
-          <!-- TODO(Jacob): enrollment dates / deadlines -->
+          <!-- TODO(Jacob) item 10: enrollment dates / deadlines. Scaffold scaffold-dates (template) replaces the dd text. -->
+          <template data-scaffold="scaffold-dates" data-item="10"><div class="content-scaffold" id="scaffold-dates"><p class="scaffold-label">Placeholder &middot; item 10: enrollment dates</p><p><span class="scaffold-value">item 10, when enrollment opens, deadlines, mid-year enrollment</span></p></div></template>
           <div><dt>Enrollment dates</dt><dd>Call <a href="tel:+13163480260">(316) 348-0260</a> or email <a href="mailto:tbcwichita@gmail.com?subject=Academy%20enrollment%20question">the office</a> for current details.</dd></div>
         </dl>
       </div>
@@ -180,7 +199,8 @@
         <p class="eyebrow">Plan a visit</p>
         <h2 id="visit-title">Come see the school.</h2>
         <p>We would love to welcome your family to Temple Baptist Academy. Come see the school on the Temple Baptist Church campus and ask any questions you have. Call or email us to schedule your visit.</p>
-        <!-- TODO(Jacob): confirm visit/tour availability and whether visits are by appointment -->
+        <!-- TODO(Jacob) item 5: confirm visit/tour availability and whether visits are by appointment. Scaffold scaffold-tours-visit (template). -->
+          <template data-scaffold="scaffold-tours-visit" data-item="5"><div class="content-scaffold" id="scaffold-tours-visit"><p class="scaffold-label">Placeholder &middot; item 5: how visits and tours are scheduled</p><p><span class="scaffold-value">by appointment, set tour times, or open house dates</span></p></div></template>
         <div class="visit-actions">
           <a class="btn" href="mailto:tbcwichita@gmail.com?subject=Academy%20visit%20request">Schedule a Visit by Email</a>
           <a class="btn" href="#enroll">Ask about enrollment</a>
@@ -210,16 +230,19 @@
         <details>
           <summary><h3>How do I schedule a visit?</h3></summary>
           <p>Call or email to schedule a visit. See <a href="#visit">Plan a visit</a>.</p>
-          <!-- TODO(Jacob): confirm visit/tour availability and whether visits are by appointment -->
+          <!-- TODO(Jacob) item 5: confirm visit/tour availability and whether visits are by appointment. Scaffold scaffold-tours-faq (template). -->
+          <template data-scaffold="scaffold-tours-faq" data-item="5"><div class="content-scaffold" id="scaffold-tours-faq"><p class="scaffold-label">Placeholder &middot; item 5: how visits and tours are scheduled</p><p><span class="scaffold-value">by appointment, set tour times, or open house dates</span></p></div></template>
         </details>
         <details>
           <summary><h3>How do I enroll?</h3></summary>
           <p>Start by calling or emailing the office, then plan a visit. See the <a href="#enroll">four steps to enroll</a>.</p>
-          <!-- TODO(Jacob): application form and enrollment steps -->
+          <!-- TODO(Jacob) items 6-7: application form and enrollment steps. Scaffold scaffold-enroll-faq (template). -->
+          <template data-scaffold="scaffold-enroll-faq" data-item="6-7"><div class="content-scaffold" id="scaffold-enroll-faq"><p class="scaffold-label">Placeholder &middot; item 6-7: application and enrollment steps</p><p><span class="scaffold-value">items 6-7, short summary of the application and enrollment steps</span></p></div></template>
         </details>
         <details>
           <summary><h3>What grades do you offer, and what is tuition?</h3></summary>
-          <!-- TODO(Jacob): grades offered and tuition -->
+          <!-- TODO(Jacob) items 8-9: grades offered and tuition. Scaffold scaffold-grades-faq (template). -->
+          <template data-scaffold="scaffold-grades-faq" data-item="8-9"><div class="content-scaffold" id="scaffold-grades-faq"><p class="scaffold-label">Placeholder &middot; item 8-9: grades offered and tuition</p><p><span class="scaffold-value">item 8, grades offered</span></p><p><span class="scaffold-value">item 9, tuition and fees</span></p></div></template>
           <p>Call or email the office for current grades, tuition and enrollment dates: <a href="tel:+13163480260">(316) 348-0260</a> or <a href="mailto:tbcwichita@gmail.com?subject=Academy%20enrollment%20question">tbcwichita@gmail.com</a>.</p>
         </details>
       </div>
@@ -280,6 +303,7 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <!-- TODO(Jacob) item 13: giving URL. Scaffold giving-slot (template) adds a Give link to Our Ministries. --><template data-scaffold="giving-slot" data-item="13"><div class="footer-col content-scaffold" id="giving-slot"><p class="scaffold-label">Placeholder &middot; item 13: giving URL</p><span class="btn scaffold-give">Placeholder: Give (giving URL)</span></div></template>
     <nav class="footer-col" aria-label="Our ministries">
       <h2 class="footer-heading">Our Ministries</h2>
       <ul>
@@ -302,5 +326,7 @@
   <a class="btn" href="#visit">Schedule a Visit</a>
 </nav>
 <script src="js/menu.js" defer></script>
+<!-- Review only: shows the hidden content scaffolds when the URL has ?preview=content. Does nothing otherwise. -->
+<script src="js/content-preview.js" defer></script>
 </body>
 </html>
