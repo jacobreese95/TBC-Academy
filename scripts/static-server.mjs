@@ -20,6 +20,15 @@ const TYPES = {
 http.createServer((req, res) => {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname); } catch { res.writeHead(400).end(); return; }
+  // Match Cloudflare Workers static assets: /index.html, /thank-you.html and /404.html
+  // redirect (307) to /, /thank-you and /404, keeping the query string.
+  const pretty = { "/index.html": "/", "/thank-you.html": "/thank-you", "/404.html": "/404" }[pathname];
+  if (pretty) {
+    res.writeHead(307, { location: pretty + (new URL(req.url, "http://localhost").search || "") });
+    res.end();
+    return;
+  }
+  if (pathname === "/thank-you" || pathname === "/404") pathname += ".html";
   let file = path.join(root, path.normalize(pathname));
   if (!file.startsWith(root)) { res.writeHead(403).end(); return; }
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");

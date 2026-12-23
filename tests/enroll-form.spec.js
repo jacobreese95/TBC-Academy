@@ -5,6 +5,10 @@ const { test, expect } = require("@playwright/test");
 const fs = require("fs");
 const path = require("path");
 
+// The local static server serves /thank-you.html directly; Cloudflare redirects it (307) to /thank-you.
+// Accept either, with an optional query string.
+const THANK_YOU_URL = /\/thank-you(\.html)?(\?.*)?$/;
+
 const RECIPIENT = "pleasedontbeshy@gmail.com"; // must match INQUIRY_RECIPIENT in js/enroll-form.js
 const ACTION = "https://formsubmit.co/" + RECIPIENT;
 const AJAX = "https://formsubmit.co/ajax/" + RECIPIENT;
@@ -207,7 +211,7 @@ test.describe("enrollment inquiry form", () => {
     await page.goto("/index.html");
     await fillOneChild(page);
     await page.locator(".inquiry-submit").click();
-    await page.waitForURL("**/thank-you.html");
+    await page.waitForURL(THANK_YOU_URL);
     expect(infos.join(" ")).toContain("needs Activation");
     expect(posts).toHaveLength(1);
     expect(posts[0].method).toBe("POST");
@@ -265,7 +269,7 @@ test.describe("enrollment inquiry form", () => {
       await page.goto("/index.html");
       await fillOneChild(page);
       await page.locator(".inquiry-submit").click();
-      await page.waitForURL("**/thank-you.html");
+      await page.waitForURL(THANK_YOU_URL);
       expect(warns.join(" ")).toMatch(tc.warnMatch);
       expect(posts).toHaveLength(1);
       expect(posts[0].method).toBe("POST");
@@ -285,7 +289,7 @@ test.describe("enrollment inquiry form", () => {
     await fillOneChild(page);
     await page.locator(".inquiry-submit").click();
     await page.clock.fastForward(16000);
-    await page.waitForURL("**/thank-you.html");
+    await page.waitForURL(THANK_YOU_URL);
     expect(warns.join(" ")).toMatch(/AJAX error/);
     expect(posts).toHaveLength(1);
     expect(posts[0].url).toBe(ACTION);

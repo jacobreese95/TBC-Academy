@@ -18,6 +18,12 @@ const port = Number(process.env.QA_PORT) || pickFreePort();
 process.env.QA_PORT = String(port);
 const siteRoot = qa.siteRoot || ".";
 
+// Optional BASE_URL: run the suite against another server, for example the live site:
+//   BASE_URL=https://tbc-academy.jacobreese95.workers.dev npx playwright test --workers=1
+// When set, that address is used and the local web server is not started. When unset, the
+// suite starts this checkout's own local server as before.
+const externalBaseURL = (process.env.BASE_URL || "").trim().replace(/\/+$/, "");
+
 module.exports = defineConfig({
   testDir: "./tests",
   timeout: 60_000,
@@ -26,11 +32,11 @@ module.exports = defineConfig({
   retries: 0,
   reporter: process.env.CI ? [["list"], ["github"]] : [["list"]],
   use: {
-    baseURL: `http://127.0.0.1:${port}`,
+    baseURL: externalBaseURL || `http://127.0.0.1:${port}`,
     browserName: "chromium",
     serviceWorkers: "block",
   },
-  webServer: {
+  webServer: externalBaseURL ? undefined : {
     command: `node scripts/static-server.mjs "${siteRoot}" ${port}`,
     url: `http://127.0.0.1:${port}/`,
     reuseExistingServer: false,
