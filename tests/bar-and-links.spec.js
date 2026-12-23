@@ -37,11 +37,21 @@ test.describe("ministry bar stays on one row from 761 to 860px", () => {
     });
   }
 
-  // Self-check: prove the row check can fail. Injects, in the page only, the bar CSS from before
+  // Self-check: prove the row check can fail. Applies, in the page only, the bar layout from before
   // fix/bar-860 (mobile boxes only up to 760px, 3rem gap). Nothing is written to css/styles.css.
-  const OLD_BAR_CSS =
-    ".ministry-bar{gap:3rem!important}" +
-    "@media(min-width:761px){.ministry-bar{gap:3rem!important}.ministry-bar picture{width:240px!important;height:80px!important}}";
+  // Set through the CSSOM (element.style) instead of an injected <style> element, so the live
+  // Content-Security-Policy (style-src without 'unsafe-inline') does not block it.
+  async function forceOldBarLayout(page) {
+    await page.locator("nav.ministry-bar").evaluate((bar) => {
+      bar.style.setProperty("gap", "3rem", "important");
+      if (window.matchMedia("(min-width: 761px)").matches) {
+        bar.querySelectorAll("picture").forEach((pic) => {
+          pic.style.setProperty("width", "240px", "important");
+          pic.style.setProperty("height", "80px", "important");
+        });
+      }
+    });
+  }
   for (const width of [761, 800, 847]) {
     test("self-check: forced wrap is detected at " + width + "px", async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
@@ -50,7 +60,7 @@ test.describe("ministry bar stays on one row from 761 to 860px", () => {
       await expect(bar.locator("a")).toHaveCount(3);
       const before = await measureBarRows(bar);
       expect(before.rows, "unmodified bar is one row at " + width + "px").toBe(1);
-      await page.addStyleTag({ content: OLD_BAR_CSS });
+      await forceOldBarLayout(page);
       const after = await measureBarRows(bar);
       expect(after.rows, "forced wrap detected at " + width + "px: " + JSON.stringify(after.items)).toBeGreaterThan(1);
       expect(after.contentHeight, "forced wrap makes the bar taller than one row").toBeGreaterThan(after.tallest + 1);
