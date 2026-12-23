@@ -1,8 +1,9 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "tbc-academy",
+  "main": "./worker/https-redirect.mjs",
   "compatibility_date": "2026-12-22",
-  "assets": { "directory": "./", "not_found_handling": "404-page" },
+  "assets": { "directory": "./", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": true },
   "workers_dev": true,
   "preview_urls": false
 }

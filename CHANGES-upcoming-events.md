@@ -3,7 +3,7 @@
 Branch off main `1a3c7fa`.
 
 ## Public calendar check (Dec 22, 2026, about 8:45 AM CT)
-- `https://tbc-app.jacobreese95.workers.dev/events.html` returns 307 to `/events`, which returns 200. It loads with no login, no cookies and no password field. Title: "Upcoming Events - Temple Baptist Church"; subtitle: "Public events for the next 90 days · no login needed". Ministry filters: Whole Church, Music Ministry, Sentry, Nursery, Media.
+- `https://tbc-app.jacobreese95.workers.dev/events` returns 200. It loads with no login, no cookies and no password field. Title: "Upcoming Events - Temple Baptist Church"; subtitle: "Public events for the next 90 days · no login needed". Ministry filters: Whole Church, Music Ministry, Sentry, Nursery, Media.
 - **The list is empty right now.** The page shows "No upcoming public events. The public events list is not available yet." Its data source `/api/public-events` returns `{"ok":true,"configured":false,"events":[],"reason":"Server credentials not configured; public reads need firestore.rules to allow public events"}`. The page is public, but events will not appear until the app side is configured.
 - The calendar page itself has a "Member app" link. That is on the app, not on the Academy site.
 
