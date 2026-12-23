@@ -24,9 +24,9 @@ Every open item (1–13) now has a placeholder ("scaffold") ready in `index.html
 | 8 Grades offered | `#scaffold-grades`, `#scaffold-grades-faq` | Enrollment details list, FAQ "What grades..." |
 | 9 Tuition | `#scaffold-tuition`, `#scaffold-grades-faq` | Enrollment details list, FAQ "What grades..." |
 | 10 Enrollment dates | `#scaffold-dates` | Enrollment details list |
-| 11 Photo band | `#photo-band` | After the hero |
+| 11 Photo banner | `#photo-banner` (template at the top of `<main>`) | Top of the home page, teal brand fallback |
 | 12 Domain | `#domain-note`, plus commented templates in `<head>` and below | After the hero (note only) |
-| 13 Giving URL | `#giving-slot` | Footer, after Quick Links |
+| 13 Giving URL | none (decided: Give button live, see item 13) | Header nav, mobile menu, footer |
 | 14 Bar colour | none | Resolved Dec 22, 2026 |
 
 ---
@@ -111,12 +111,22 @@ For items 1–4, replace the Program details "call or email" sentence (or keep i
 
 ## Site-wide decisions
 
-**11. Photo band** · scaffold `#photo-band` (template right after the hero `</section>`)
-- Now: the Academy site has **no photo band**. Only logos are used (the seal, and the eagle in the ministry bar).
-- Needed: do you want a photo band, and if so, which photos? Send the original files, ideally landscape, at least 1600 px wide. A wide banner works best at about 3:1 (for example 1920×640). A feature photo works best at about 16:9 (for example 1600×900), like the main church site. Please only use photos where the people shown, and their parents for minors, have agreed to appear on the site. Also give a short alt-text description for each photo.
-- Example: "Yes, one banner after the hero: [file name], alt: 'Students in Bible class'" / "No photo band"
-- Fill in: put the photo in `img/` (WebP or JPG), and replace the template with a section holding `<img src="img/FILE" width="1920" height="640" alt="SHORT DESCRIPTION" loading="lazy" decoding="async">`. Keep width and height so the page doesn't jump while the photo loads. If no photo band is wanted, just delete the template.
-- Answer:
+**11. Photo banner** · scaffold `#photo-banner` (template at the top of `<main>`, before the hero)
+- Answer: **Decided (Jacob, Dec 23): yes, a photo banner at the top of the home page.** Built on content/jacob-answers-1. Until real photos arrive, the banner stays inside its `<template>`, so visitors don't see it. With `?preview=content` it shows a teal brand fallback (teal gradient, the white eagle, and "Temple Baptist Academy").
+- Design: a full-width banner, about 3:1 on desktop and tablet (at least 240 px tall, at most 520 px) and about 4:3 on phones, with a teal overlay and the heading "Temple Baptist Academy". One photo shows as a still banner. Two or more photos slowly crossfade, about 6 seconds per photo. Visitors who ask for reduced motion see only the first photo, with no fading. The crossfade is CSS only.
+- Still needed: the photo or photos, and a short alt-text description for each.
+
+**How to add the photos**
+1. **Folder:** put the photos in `img/banner/` (create the folder).
+2. **Files:** landscape, at least 1600 px wide, cropped to about 3:1 (for example 1920×640). Keep the important part of the photo near the middle, because phones crop the sides. For each photo, save three widths (800, 1600 and 1920 px), each as WebP and JPG. Name them by display order:
+   - `banner-1-800.webp`, `banner-1-1600.webp`, `banner-1-1920.webp`, and the same three as `.jpg`
+   - `banner-2-800.webp`, … for the second photo, `banner-3-…` for the third, and so on
+   - ImageMagick can make them, for example `convert original.jpg -resize 1920x640^ -gravity center -extent 1920x640 -resize 1600x -quality 82 img/banner/banner-1-1600.webp`.
+3. **Slides:** in `index.html`, inside `<template data-scaffold="photo-banner">`, delete the `<div class="photo-banner-fallback">…</div>`. Then, where the comment says "Photo slides go here", add one `<picture class="photo-banner-slide">` per photo, in display order. Copy the commented example there.
+4. **Alt text:** goes in the `alt="…"` attribute of each slide's `<img>`. Use one short sentence describing the photo, for example `alt="Students reading the Bible together in class"`. Don't start with "Photo of".
+5. **Switch on:** move the whole `<section class="photo-banner" id="photo-banner">…</section>` out of its `<template>`, so it sits directly after the opening `<main …>` tag. Then delete the empty `<template data-scaffold="photo-banner" …></template>` and the TODO comment. Keep `width="1920" height="640"` on each `<img>`; the banner also reserves its height with CSS, so the page doesn't jump.
+6. **Check:** `npm test -- --workers=1`. The test "normal page has no banner" will fail once the banner is live; update it to expect the banner.
+- Consent: please only use photos where the people shown, and their parents for minors, have agreed to appear on the site.
 
 **12. Academy domain** · scaffold `#domain-note` (preview note); commented templates in `index.html` `<head>` (`TODO(Jacob) item 12`)
 - Now: the site runs at https://tbc-academy.jacobreese95.workers.dev/.
@@ -139,14 +149,15 @@ For items 1–4, replace the Program details "call or email" sentence (or keep i
   Allow: /
   Sitemap: https://DOMAIN/sitemap.xml
   ```
-- Answer:
+- Answer: **Decided: stay on workers.dev for now (Jacob, Dec 23).** The DOMAIN templates stay as they are.
 
-**13. Giving URL** · scaffold `#giving-slot` (footer, after Quick Links)
-- Now: the Academy site has no giving or donate link.
-- Needed: should the Academy link to giving, and if so, where? The church site's giving page is one option.
-- Example: "Link 'Give' in the footer to the church giving page" / "No giving link on the Academy site"
-- Fill in: replace the template with `<div class="footer-col"><h2 class="footer-heading">Give</h2><p><a class="btn" href="GIVING-URL">Give</a></p></div>`, using the real URL. If no giving link is wanted, just delete the template.
-- Answer:
+**13. Giving URL** · Give buttons: `a.btn-give[data-give]` (desktop nav, mobile menu, and footer under Quick Links, on `index.html` and `404.html`)
+- Answer: **Decided (Jacob, Dec 23): yes, a Give button linking to Tithely.** It uses the placeholder URL **https://tithe.ly/give** for now, the same as the main church site. Jacob will send the exact giving URL around the week of Dec 28.
+- Where to swap the URL when the exact one arrives:
+  1. `js/giving.js`: change `GIVING_URL` (marked `TODO(Jacob) item 13`). This is the one constant; the script sets every Give link to it.
+  2. The `href` on each Give link in `index.html` (3 links) and `404.html` (3 links). These are the fallback for visitors without JavaScript.
+  3. Run `npm test -- --workers=1`. `tests/give-and-banner.spec.js` fails if any Give link differs from `GIVING_URL`, and `tests/bar-and-links.spec.js` lists the allowed external addresses (update the Tithely entry there if the address changes).
+- The buttons open Tithely in a new tab with `rel="noopener"`, like the main site's "Give with Tithely" button.
 
 **14. Ministry bar colour**
 - Now: the ministry bar background is teal **#004c54**, the Academy's main colour.

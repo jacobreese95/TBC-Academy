@@ -21,18 +21,20 @@ test.describe("content scaffolds", () => {
     const n = await page.locator("template[data-scaffold]").count();
     expect(n).toBeGreaterThanOrEqual(13);
     // Nothing from a template is rendered or exposed.
-    await expect(page.locator("#photo-band")).toHaveCount(0);
+    await expect(page.locator("#photo-banner")).toHaveCount(0);
     await expect(page.locator("#giving-slot")).toHaveCount(0);
   });
 
   test("preview=content shows every scaffold with its item label", async ({ page }) => {
     await page.goto("/index.html?preview=content");
     const templates = await page.locator("template[data-scaffold]").count();
-    await expect(page.locator(".content-scaffold")).toHaveCount(templates);
+    // The photo banner is a scaffold but styled as the banner, not as a dashed box.
+    await expect(page.locator(".content-scaffold")).toHaveCount(templates - 1);
+    await expect(page.locator("#photo-banner")).toBeVisible();
     await expect(page.locator(".preview-banner")).toBeVisible();
-    for (const id of ["photo-band", "domain-note", "program-details", "scaffold-tours-step", "scaffold-application",
+    for (const id of ["domain-note", "program-details", "scaffold-tours-step", "scaffold-application",
       "scaffold-enrollment", "scaffold-documents", "scaffold-grades", "scaffold-tuition", "scaffold-dates",
-      "scaffold-tours-visit", "scaffold-tours-faq", "scaffold-enroll-faq", "scaffold-grades-faq", "giving-slot"]) {
+      "scaffold-tours-visit", "scaffold-tours-faq", "scaffold-enroll-faq", "scaffold-grades-faq"]) {
       await expect(page.locator("#" + id), id + " visible in preview").toBeVisible();
     }
     // FAQ answers that hold scaffolds are opened so the placeholders can be reviewed.
