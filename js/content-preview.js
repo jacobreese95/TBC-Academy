@@ -6,6 +6,7 @@
 (function () {
   var params = new URLSearchParams(window.location.search);
   if (params.get("preview") !== "content") return;
+  var reveal = function () { document.documentElement.classList.remove("preview-pending"); };
 
   var templates = document.querySelectorAll("template[data-scaffold]");
   templates.forEach(function (tpl) {
@@ -48,4 +49,5 @@
   robots.name = "robots";
   robots.content = "noindex";
   document.head.appendChild(robots);
+  reveal();
 })();

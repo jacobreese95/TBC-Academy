@@ -648,3 +648,20 @@ main, footer, .ministry-bar { overflow-wrap: break-word; }
   .nav-desktop a { margin-left: .6rem; }
   .nav-desktop .btn { padding-left: .95rem; padding-right: .95rem; }
 }
+
+/* perf/header-cls: metric-matched fallback fonts. Before Outfit / Cormorant Garamond arrive
+   (display=swap), the browser draws text in its default fonts, which are wider or narrower and
+   made the phone header change height when the web fonts swapped in (404 mobile CLS 0.305).
+   These local fallback faces are scaled to the web fonts' widths, so line breaks and the header
+   height are the same before and after the swap. Final appearance with the web fonts is unchanged.
+   Each face only applies where that local font exists; otherwise the next fallback is used. */
+@font-face{font-family:"Outfit Fallback Arial";src:local("Arial Bold"),local("Liberation Sans Bold"),local("Arimo Bold");font-weight:600 800;size-adjust:98.4%}
+@font-face{font-family:"Outfit Fallback Arial";src:local("Arial"),local("Liberation Sans"),local("Arimo");font-weight:100 500;size-adjust:99%}
+@font-face{font-family:"Outfit Fallback Noto";src:local("Noto Sans Bold"),local("NotoSans-Bold");font-weight:600 800;size-adjust:94.2%}
+@font-face{font-family:"Outfit Fallback Noto";src:local("Noto Sans");font-weight:100 500;size-adjust:96.5%}
+@font-face{font-family:"Cormorant Fallback Tinos";src:local("Tinos Bold"),local("Liberation Serif Bold"),local("Times New Roman Bold");font-weight:600 800;size-adjust:92.7%}
+:root{--font:Outfit,"Outfit Fallback Arial","Outfit Fallback Noto",system-ui,sans-serif;--serif:"Cormorant Garamond","Cormorant Fallback Tinos",Georgia,serif}
+/* perf/header-cls: review-only preview (?preview=content). js/preview-pending.js sets this class
+   before the body is drawn; the body stays transparent until js/content-preview.js has inserted the
+   banner and scaffolds, so they do not shift the page after first paint. Normal pages never get it. */
+html.preview-pending body{opacity:0}
