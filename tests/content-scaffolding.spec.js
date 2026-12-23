@@ -41,6 +41,34 @@ test.describe("content scaffolds", () => {
     await expect(page.locator("#scaffold-grades-faq")).toBeVisible();
   });
 
+  test("preview banner count matches the visible placeholder labels", async ({ page }) => {
+    await page.goto("/index.html?preview=content");
+    const bannerText = await page.locator(".preview-banner").textContent();
+    const match = bannerText && bannerText.match(/\((\d+)\s+placeholders?\)/);
+    expect(match, "banner should state a placeholder count: " + bannerText).not.toBeNull();
+    const bannerCount = Number(match[1]);
+
+    const labels = page.locator(".scaffold-label, .photo-banner-flag");
+    const total = await labels.count();
+    let visibleCount = 0;
+    for (let i = 0; i < total; i++) {
+      const label = labels.nth(i);
+      if (await label.isVisible()) {
+        visibleCount++;
+        await expect(label).toHaveText(/^Placeholder\s+·\s+items?\s+\d/i);
+      }
+    }
+    expect(visibleCount, "at least one placeholder label is visible in preview").toBeGreaterThan(0);
+    expect(bannerCount, "banner count matches visible placeholder labels").toBe(visibleCount);
+
+    // Every dashed scaffold box has its own visible label.
+    const boxes = page.locator(".content-scaffold");
+    const boxCount = await boxes.count();
+    for (let i = 0; i < boxCount; i++) {
+      await expect(boxes.nth(i).locator(".scaffold-label")).toBeVisible();
+    }
+  });
+
   test("other preview values do not show scaffolds", async ({ page }) => {
     await page.goto("/index.html?preview=1");
     await expect(page.locator(".content-scaffold")).toHaveCount(0);

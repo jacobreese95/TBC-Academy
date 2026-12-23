@@ -11,7 +11,7 @@ Branch from `origin/main` 0a2e1ab (after PR #30). Implements Jacob's answers to 
   - Overlay is teal-950 (#002a2e) at 80% or more, so white text is at least 8.18:1 and the soft kicker at least 7.05:1 even over a pure white photo.
   - Height is reserved by CSS `aspect-ratio` plus min/max height, and each `<img>` keeps width/height, so no layout shift.
   - Photos use `<picture>` with WebP `srcset` (800/1600/1920w) and JPG fallback `srcset`.
-- Preview (`?preview=content`): shows the banner with a teal gradient brand fallback and the white eagle (not inverted; the seal is not used). A dashed "Preview · item 11" flag appears only in preview.
+- Preview (`?preview=content`): shows the banner with a teal gradient brand fallback and the white eagle (not inverted; the seal is not used). A dashed "Placeholder · item 11" flag appears only in preview.
 - The old item 11 placeholder (`#photo-band`) is replaced by this banner.
 - Drop-in instructions (folder `img/banner/`, file names and sizes, alt text, switching on) are in CONTENT-CHECKLIST.md item 11.
 
@@ -34,3 +34,10 @@ Branch from `origin/main` 0a2e1ab (after PR #30). Implements Jacob's answers to 
 - New `tests/give-and-banner.spec.js`: every Give link matches `GIVING_URL` (with and without JavaScript), Give is in desktop nav, mobile menu and footer; header doesn't overflow from 320 to 1280 px (every 20 px); 800/801 px menu breakpoint; ministry bar one row from 761 to 1024 px; banner absent on the normal page and shown in preview.
 - `tests/content-scaffolding.spec.js`: updated for the new banner and removed giving slot.
 - `tests/bar-and-links.spec.js`: added https://tithe.ly/give to the allowed external links.
+
+## Preview count fix (QA follow-up)
+
+- Cause on main #30: `js/content-preview.js` counted `<template data-scaffold>` elements (14), but `#program-details` (items 1–4) was a bare `<dl>` with no `.scaffold-label`, so only 13 labels showed.
+- Fix: wrapped `#program-details` in `<div class="content-scaffold">` with a visible `<p class="scaffold-label">Placeholder · items 1–4: program details</p>`, aligned the item 11 banner flag wording to `Placeholder · item 11: …`, and changed `js/content-preview.js` to count rendered, visible placeholder labels (`.scaffold-label, .photo-banner-flag`) after enabling preview mode.
+- On this branch, there are 13 visible labelled placeholders (12 `.scaffold-label` boxes + 1 item 11 `.photo-banner-flag`), and the banner reports `13 placeholders`.
+- Added a Playwright test in `tests/content-scaffolding.spec.js` asserting the banner count equals the visible placeholder label count and every `.content-scaffold` has a visible label.
