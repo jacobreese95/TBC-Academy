@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tbc-academy.jacobreese95.workers.dev/sitemap.xml
