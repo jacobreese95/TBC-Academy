@@ -492,3 +492,78 @@ header nav a[aria-current]{color:var(--teal);text-decoration:underline;text-unde
   .nav-desktop a{margin-left:.75rem}
   .nav-desktop .btn{padding-left:1.05rem;padding-right:1.05rem}
 }
+
+/* content/jacob-answers-2: program facts (items 1-3) and "A day at TBA" (item 4), answered by the school administrator via Jacob, Dec 23. */
+.program-facts{display:grid;gap:.75rem;margin:.2rem 0 1rem}
+.program-facts dt{font-weight:700;color:var(--teal)}
+.program-facts dd{margin:.15rem 0 0;color:var(--muted)}
+.day-block{margin-top:2rem;background:#fff;border:1px solid var(--teal-200);border-top:4px solid var(--teal);border-radius:18px;padding:1.4rem 1.5rem}
+.day-block h3{margin:0 0 .6rem;color:var(--teal)}
+.day-block .day-hours{margin:0 0 .8rem;color:var(--ink)}
+.day-list{list-style:none;margin:0;padding:0;display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.day-list li{color:var(--muted);padding-left:.9rem;border-left:3px solid var(--teal-200)}
+.day-list strong{color:var(--ink)}
+
+/* content/jacob-answers-2: enrollment steps (item 6), documents (item 7) and the inquiry form (item 6). */
+.step-sublist{margin:.3rem 0 .6rem;padding-left:1.3rem;color:var(--muted)}
+.step-sublist li{margin:.25rem 0}
+.step-sublist a{text-decoration:underline;text-underline-offset:2px}
+.steps .step-bring-title{margin:.2rem 0 0;color:var(--ink)}
+.inquiry-form-wrap{margin-top:1.6rem;background:var(--teal-50);border:1px solid var(--teal-200);border-top:4px solid var(--teal);border-radius:18px;padding:1.4rem 1.5rem}
+.inquiry-form-wrap h3{margin:0 0 .6rem;color:var(--teal)}
+.inquiry-soon{margin:0 0 1rem;padding:.7rem .9rem;border:2px dashed var(--teal);border-radius:12px;background:#fff;color:var(--ink);font-weight:600}
+.inquiry-soon a{text-decoration:underline;text-underline-offset:2px}
+.inquiry-form fieldset{border:0;margin:0;padding:0;min-width:0}
+.inquiry-form legend{font-weight:700;color:var(--teal);padding:0;margin:0 0 .5rem}
+.inquiry-grid{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.inquiry-form .field{margin:0;display:flex;flex-direction:column;gap:.3rem}
+.inquiry-form label{font-weight:600;color:var(--ink)}
+.inquiry-form input[type=text],.inquiry-form input[type=tel],.inquiry-form input[type=email],.inquiry-form input[type=number],.inquiry-form select,.inquiry-form textarea{width:100%;min-height:44px;padding:.55rem .7rem;border:1.5px solid var(--teal-700);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+.inquiry-form textarea{resize:vertical}
+.inquiry-form [aria-invalid=true]{border-color:#9b1c1c;border-width:2px}
+.field-error{color:#9b1c1c;font-size:.9rem;font-weight:600}
+.field-error:empty{display:none}
+.inquiry-contact{margin:.9rem 0 0!important}
+.inquiry-contact label{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;margin-right:1.2rem;font-weight:600}
+.inquiry-contact input{width:20px;height:20px;accent-color:var(--teal)}
+.inquiry-contact .field-error{display:block}
+.inquiry-honey{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.inquiry-children{display:grid;gap:.9rem;margin:1.2rem 0 .8rem}
+.child-row{background:#fff;border:1px solid var(--teal-200)!important;border-radius:14px;padding:1rem!important}
+.child-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.child-remove{margin-top:.8rem}
+#child-add{margin:0 0 1rem}
+.inquiry-form .field:has(textarea){margin-top:.4rem}
+.inquiry-privacy{margin:.9rem 0;color:var(--muted);font-size:.95rem}
+.inquiry-submit[disabled]{opacity:.6;cursor:not-allowed;box-shadow:none;transform:none}
+.inquiry-status{margin:.6rem 0 0;color:var(--ink);font-weight:600}
+.inquiry-status:empty{display:none}
+.inquiry-thanks{background:#fff;border:1px solid var(--teal-200);border-left:4px solid var(--teal);border-radius:14px;padding:1rem 1.2rem}
+.inquiry-thanks h4{margin:0 0 .3rem;color:var(--teal);font-size:1.2rem}
+.inquiry-thanks p{margin:0;color:var(--ink)}
+.inquiry-thanks:focus{outline:3px solid var(--teal);outline-offset:3px}
+@media(max-width:600px){.inquiry-form-wrap{padding:1.1rem 1rem}.inquiry-grid,.child-grid{grid-template-columns:1fr}}
+/* Nested lists inside the numbered enrollment steps are plain lists, without the step number circles or step card styling. */
+.steps .step-sublist li{counter-increment:none;background:none;border:0;border-radius:0;box-shadow:none;padding:0}
+.steps .step-sublist li::before{content:none;display:none}
+.steps ol.step-sublist{list-style:decimal}
+.steps ul.step-sublist{list-style:disc}
+.child-remove[hidden]{display:none}
+/* Inquiry form: keep [hidden] controls hidden even where .btn sets display. */
+#child-add[hidden],.inquiry-form [hidden]{display:none!important}
+/* Honeypot: hidden from sight, not just moved off-screen. */
+.inquiry-honey{clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;opacity:0;pointer-events:none}
+
+/* Item 10: registration timeline (teal-forward, ordered list). */
+.reg-timeline{margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid var(--teal-200)}
+.reg-timeline h4{margin:0 0 .8rem;color:var(--teal);font-size:1.1rem}
+.reg-steps{list-style:none;counter-reset:reg;margin:0;padding:0;display:grid;gap:.8rem}
+.reg-steps li{counter-increment:reg;position:relative;padding:.2rem 0 .2rem 2.8rem;color:var(--muted);min-height:2.2rem}
+.reg-steps li::before{content:counter(reg);position:absolute;left:0;top:0;display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--teal);color:#fff;font-weight:700}
+.reg-steps li:not(:last-child)::after{content:"";position:absolute;left:1rem;top:2.2rem;bottom:-.8rem;width:2px;background:var(--teal-200)}
+.reg-steps strong{color:var(--ink)}
+.reg-note{margin:1rem 0 0;color:var(--ink)}
+/* Reserve room for one line of error text so showing a message never shifts the layout
+   (a layout shift between mousedown and mouseup can swallow a click on a button below). */
+.inquiry-form .field-error{display:block;min-height:1.4em}
+.inquiry-honey{visibility:hidden}
