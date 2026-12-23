@@ -709,3 +709,14 @@ html.preview-pending body{opacity:0}
 .bible-points li{padding:.6rem 0 .6rem .9rem;border-left:3px solid var(--teal)}
 .bible-points li+li{margin-top:.5rem}
 .bible-points strong{color:var(--teal)}
+
+/* ux/visit-faq-footer: on phones the footer stacked its six quick links in one long column.
+   Two columns make the footer shorter and easier to scan. Each link keeps its 44px tap height. */
+@media(max-width:520px){
+  .site-footer nav[aria-label="Footer quick links"] ul{display:grid;grid-template-columns:1fr 1fr;column-gap:1rem}
+}
+/* ux/visit-faq-footer: #day-at-tba and #registration-timeline are divs inside sections, so links to them
+   landed with their heading hidden behind the sticky header. Give them the same scroll offset as sections. */
+#day-at-tba,#registration-timeline{scroll-margin-top:6rem}
+@media(max-width:800px){#day-at-tba,#registration-timeline{scroll-margin-top:12rem}}
+@media(max-width:600px){#day-at-tba,#registration-timeline{scroll-margin-top:5.5rem}}
