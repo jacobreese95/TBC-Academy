@@ -720,3 +720,19 @@ html.preview-pending body{opacity:0}
 #day-at-tba,#registration-timeline{scroll-margin-top:6rem}
 @media(max-width:800px){#day-at-tba,#registration-timeline{scroll-margin-top:12rem}}
 @media(max-width:600px){#day-at-tba,#registration-timeline{scroll-margin-top:5.5rem}}
+
+/* ux/steps-phone-column: between about 500px and 599px the enrollment steps fell into two narrow columns
+   (auto-fit), so text wrapped every few words and the email sat alone on its line. Keep one column below 600px. */
+@media(max-width:599px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+}
+/* ux/steps-phone-column: keep "K–12" together so it does not break after the dash at a line end. */
+.nowrap{white-space:nowrap}
+/* ux/steps-phone-column: on wide screens the Contact card left most of its left side empty while the
+   office, email and campus details stacked in a narrow column on the right. Put the details in a row
+   under the heading so the card is shorter and the details are easier to scan. Phones are unchanged. */
+@media(min-width:801px){
+  #contact .visit-card{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem}
+  #contact .contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1fr);gap:2rem}
+  #contact .contact p{margin:0}
+}
