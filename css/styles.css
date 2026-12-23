@@ -736,3 +736,17 @@ html.preview-pending body{opacity:0}
   #contact .contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1fr);gap:2rem}
   #contact .contact p{margin:0}
 }
+
+/* fix/anchor-header-offset: in-page links (#about, #inquiry, #day-at-tba, #registration-timeline, ...)
+   left the top edge of the target under the sticky header at some widths (about 9px at 360-390, about 33px
+   at 320, and 38-63px between 801 and 1153 where the header nav wraps onto two rows). One offset on the page
+   now clears the header at every width: html scroll-padding-top holds the header height for that width plus a
+   small gap, and the old per-target scroll margins are set to 0 so the two do not add up. No JavaScript. */
+:root{--anchor-offset:107px}
+@media(max-width:333px){:root{--anchor-offset:132px}}
+@media(min-width:361px) and (max-width:362px){:root{--anchor-offset:132px}}
+@media(min-width:399px) and (max-width:800px){:root{--anchor-offset:89px}}
+@media(min-width:801px) and (max-width:837px){:root{--anchor-offset:170px}}
+@media(min-width:838px) and (max-width:1153px){:root{--anchor-offset:153px}}
+html{scroll-padding-top:var(--anchor-offset)}
+section[id],#inquiry,#day-at-tba,#registration-timeline{scroll-margin-top:0}
