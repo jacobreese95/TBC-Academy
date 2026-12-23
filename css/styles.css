@@ -567,3 +567,84 @@ header nav a[aria-current]{color:var(--teal);text-decoration:underline;text-unde
    (a layout shift between mousedown and mouseup can swallow a click on a button below). */
 .inquiry-form .field-error{display:block;min-height:1.4em}
 .inquiry-honey{visibility:hidden}
+
+/* ── Accessibility parity with Generation One PR #29 and TBC-APP PR #71 (Dec 23, 2026) ──
+   Visible text at least 16px at every width, tap targets at least 44x44px, no sideways
+   scroll at 320px or 200% zoom. Appended last so it wins over earlier rules.
+   Teal #004c54, bar colour, seal and logo sizes are unchanged. */
+
+/* (a) Text size: 16px minimum */
+.brand small,
+.brand span,
+.eyebrow,
+.btn,
+.nav-toggle,
+header nav a,
+header nav .btn,
+.contact .map-link,
+.footer-sub,
+.footer-heading,
+.footer-bottom p,
+.ministry-bar a,
+.ministry-bar a span,
+.mobile-cta .btn,
+.scaffold-label,
+.scaffold-note,
+.photo-banner-kicker,
+.photo-banner-flag,
+.field-error,
+.inquiry-privacy { font-size: 1rem; }
+
+@media (max-width: 860px) {
+  .ministry-bar a, .ministry-bar a span { font-size: 1rem; }
+}
+@media (max-width: 800px) {
+  .brand span { font-size: 1rem; }
+  .content-preview .photo-banner-flag { font-size: 1rem; }
+}
+@media (max-width: 600px) {
+  header nav a { font-size: 1rem; }
+  header nav .btn { font-size: 1rem; }
+}
+@media (max-width: 380px) {
+  header nav .btn { font-size: 1rem; }
+}
+@media (max-width: 360px) {
+  header nav a { font-size: 1rem; }
+}
+@media (max-width: 340px) {
+  .mobile-cta .btn { font-size: 1rem; }
+}
+
+/* (b) Tap targets: 44px minimum */
+.skip-link { min-height: 44px; display: inline-flex; align-items: center; }
+/* Inline links inside sentences (phone, email, "registration timeline") get a 44px-tall hit area. */
+p a[href^="tel:"], p a[href^="mailto:"], dd a, .facts dd a, li a[href^="tel:"], li a[href^="mailto:"],
+.lead a, .not-found .lead a, #academics article p a[href^="tel:"], #academics article p a[href^="mailto:"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  line-height: 1.3;
+}
+
+/* (c) No sideways scroll at 320px with the larger text: long words and emails may wrap. */
+main, footer, .ministry-bar { overflow-wrap: break-word; }
+/* Phones: with 16px brand text, keep "Temple Baptist Academy" on two lines and
+   "Wichita, Kansas" on one by using the spare width beside the seal (logo size unchanged). */
+@media (max-width: 800px) {
+  .brand { gap: .5rem; }
+  .brand small { letter-spacing: .03em; }
+}
+@media (max-width: 360px) {
+  .site-header .container { width: calc(100% - 1.5rem); }
+  .header-inner { gap: .5rem; }
+}
+@media (max-width: 360px) {
+  .nav-toggle { padding-left: .6rem; padding-right: .6rem; }
+}
+/* Desktop: with 16px button text the nav wrapped to two rows in the fallback font and
+   collapsed to one when Outfit loaded (layout shift). Slightly tighter spacing keeps one row. */
+@media (min-width: 1180px) {
+  .nav-desktop a { margin-left: .6rem; }
+  .nav-desktop .btn { padding-left: .95rem; padding-right: .95rem; }
+}
