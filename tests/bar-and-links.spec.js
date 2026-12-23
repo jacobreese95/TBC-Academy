@@ -74,7 +74,7 @@ test.describe("phone, email and cross-site link targets", () => {
     });
   }
 
-  test("cross-site links point only to the known Church, Gen One, calendar and YouTube addresses", async ({ page }) => {
+  test("cross-site links point only to the known Church, Gen One, calendar, YouTube and Tithely Give addresses", async ({ page }) => {
     const found = new Set();
     for (const path of PAGES) {
       await page.goto(path);
@@ -87,6 +87,7 @@ test.describe("phone, email and cross-site link targets", () => {
       "https://generationoneict.com/",
       "https://tbc-app.jacobreese95.workers.dev/events.html",
       "https://www.youtube.com/@TBCWichita1",
+      "https://tithe.ly/give", // Give button (item 13, content/jacob-answers-1); placeholder giving URL
     ];
     for (const h of found) expect(allowed, "unexpected external link " + h).toContain(h);
     expect([...found]).toContain("https://tbc-website.jacobreese95.workers.dev/");

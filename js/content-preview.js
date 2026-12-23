@@ -8,7 +8,6 @@
   if (params.get("preview") !== "content") return;
 
   var templates = document.querySelectorAll("template[data-scaffold]");
-  var count = 0;
   templates.forEach(function (tpl) {
     var copy = tpl.content.cloneNode(true);
     var dl = tpl.parentNode;
@@ -21,16 +20,27 @@
     } else {
       dl.insertBefore(copy, tpl.nextSibling);
     }
-    count++;
     var details = tpl.closest("details");
     if (details) details.open = true;
   });
 
   document.documentElement.classList.add("content-preview");
+
+  // Derive the banner count from the rendered, visible placeholder labels so it always matches
+  // what reviewers actually see on the page.
+  var labels = document.querySelectorAll(".scaffold-label, .photo-banner-flag");
+  var count = 0;
+  labels.forEach(function (el) {
+    var cs = window.getComputedStyle(el);
+    if (cs.display !== "none" && cs.visibility !== "hidden" && el.getClientRects().length > 0) {
+      count++;
+    }
+  });
+
   var banner = document.createElement("aside");
   banner.className = "preview-banner";
   banner.setAttribute("aria-label", "Content preview notice");
-  banner.textContent = "Content preview (" + count + " placeholders). Review only: visitors to the normal page do not see these.";
+  banner.textContent = "Content preview (" + count + (count === 1 ? " placeholder" : " placeholders") + "). Review only: visitors to the normal page do not see these.";
   document.body.insertBefore(banner, document.body.firstChild);
 
   // Keep the preview out of search results if it is ever crawled with the parameter.

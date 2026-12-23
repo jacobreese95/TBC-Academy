@@ -42,6 +42,7 @@
       <a href="/#faq">FAQ</a>
       <a href="/#contact">Contact</a>
       <a class="nav-church" href="https://tbc-website.jacobreese95.workers.dev/">Church</a>
+      <a class="btn btn-give" href="https://tithe.ly/give" target="_blank" rel="noopener" data-give>Give<span class="visually-hidden"> to Temple Baptist Academy (opens Tithely in a new tab)</span></a>
       <a class="btn" href="/#enroll">Ask about enrollment</a>
     </nav>
     <details class="nav-menu">
@@ -54,6 +55,7 @@
       <a href="/#faq">FAQ</a>
       <a href="/#contact">Contact</a>
       <a class="nav-church" href="https://tbc-website.jacobreese95.workers.dev/">Church</a>
+      <a class="btn btn-give" href="https://tithe.ly/give" target="_blank" rel="noopener" data-give>Give<span class="visually-hidden"> to Temple Baptist Academy (opens Tithely in a new tab)</span></a>
       <a class="btn" href="/#enroll">Ask about enrollment</a>
     </nav>
     </details>
@@ -100,6 +102,9 @@
         <li><a href="/#faq">FAQ</a></li>
         <li><a href="/#contact">Contact</a></li>
       </ul>
+          <!-- Item 13 (decided, Jacob Dec 23): Give button. The URL is also set from the one constant in js/giving.js;
+           to change it, edit GIVING_URL there and the href on every data-give link (see CONTENT-CHECKLIST.md item 13). -->
+      <p class="footer-give"><a class="btn btn-give" href="https://tithe.ly/give" target="_blank" rel="noopener" data-give>Give<span class="visually-hidden"> to Temple Baptist Academy (opens Tithely in a new tab)</span></a></p>
     </nav>
     <nav class="footer-col" aria-label="Our ministries">
       <h2 class="footer-heading">Our Ministries</h2>
@@ -116,12 +121,13 @@
   <a href="https://tbc-website.jacobreese95.workers.dev/"><picture><source type="image/webp" srcset="/img/bar/tbc-wordmark-160.webp"><img src="/img/bar/tbc-wordmark-160.png" alt="" width="548" height="160" loading="lazy" decoding="async"></picture><span>Church</span></a>
   <a href="https://generationoneict.com/"><picture><source type="image/webp" srcset="/img/bar/gen-one-logo-160.webp"><img src="/img/bar/gen-one-logo-160.png" alt="" width="504" height="160" loading="lazy" decoding="async"></picture><span>Generation One</span></a>
   <a href="/"><picture><source type="image/webp" srcset="/img/logo/tba-eagle-256.webp"><img src="/img/logo/tba-eagle-256.png" alt="" width="256" height="256" loading="lazy" decoding="async"></picture><span>Academy</span></a>
-</nav>
+    </nav>
 <!-- Mobile-only sticky actions (<= 600px). Hidden on larger screens with CSS. -->
 <nav class="mobile-cta" aria-label="Quick actions">
   <a class="btn btn-secondary" href="tel:+13163480260" aria-label="Call (316) 348-0260">Call</a>
   <a class="btn" href="/#visit">Schedule a Visit</a>
-</nav>
+    </nav>
+<script src="/js/giving.js" defer></script>
 <script src="/js/menu.js" defer></script>
 </body>
 </html>

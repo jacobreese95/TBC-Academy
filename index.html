@@ -75,6 +75,7 @@
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
       <a class="nav-church" href="https://tbc-website.jacobreese95.workers.dev/">Church</a>
+      <a class="btn btn-give" href="https://tithe.ly/give" target="_blank" rel="noopener" data-give>Give<span class="visually-hidden"> to Temple Baptist Academy (opens Tithely in a new tab)</span></a>
       <a class="btn" href="#enroll">Ask about enrollment</a>
     </nav>
     <details class="nav-menu">
@@ -87,12 +88,20 @@
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
       <a class="nav-church" href="https://tbc-website.jacobreese95.workers.dev/">Church</a>
+      <a class="btn btn-give" href="https://tithe.ly/give" target="_blank" rel="noopener" data-give>Give<span class="visually-hidden"> to Temple Baptist Academy (opens Tithely in a new tab)</span></a>
       <a class="btn" href="#enroll">Ask about enrollment</a>
     </nav>
     </details>
   </div>
 </header>
 <main id="main" tabindex="-1">
+  <!-- TODO(Jacob) item 11: photo banner at the top of the home page (decided: yes, Jacob Dec 23). The banner stays in
+       this <template> until real photos are added, so visitors never see it. Preview with the teal brand fallback: ?preview=content.
+       To switch it on: add the photos to img/banner/, replace the fallback <div> below with the <picture> slides
+       (commented example), then move the <section class="photo-banner"> out of the <template>. Steps: CONTENT-CHECKLIST.md item 11. -->
+  <template data-scaffold="photo-banner" data-item="11"><section class="photo-banner" id="photo-banner" aria-labelledby="photo-banner-title"><div class="photo-banner-media"><div class="photo-banner-fallback" aria-hidden="true"><picture><source type="image/webp" srcset="img/logo/tba-eagle-256.webp"><img src="img/logo/tba-eagle-256.png" alt="" width="256" height="256" decoding="async"></picture></div><!-- Photo slides go here, one <picture> per photo, in display order. Example for photo 1:
+    <picture class="photo-banner-slide"><source type="image/webp" srcset="img/banner/banner-1-800.webp 800w, img/banner/banner-1-1600.webp 1600w, img/banner/banner-1-1920.webp 1920w" sizes="100vw"><img src="img/banner/banner-1-1600.jpg" srcset="img/banner/banner-1-800.jpg 800w, img/banner/banner-1-1600.jpg 1600w, img/banner/banner-1-1920.jpg 1920w" sizes="100vw" alt="ALT TEXT: one short sentence describing this photo" width="1920" height="640" decoding="async"></picture>
+    --></div><div class="photo-banner-shade" aria-hidden="true"></div><div class="container photo-banner-copy"><p class="photo-banner-kicker">A ministry of Temple Baptist Church</p><p class="photo-banner-title" id="photo-banner-title">Temple Baptist Academy</p></div><p class="photo-banner-flag">Placeholder &middot; item 11: teal brand fallback, shown until photos are added</p></section></template>
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
@@ -107,8 +116,6 @@
       <picture class="hero-logo"><source type="image/webp" srcset="img/logo/tba-seal-384.webp 384w, img/logo/tba-seal-512.webp 512w" sizes="(max-width: 800px) 180px, 220px"><img src="img/logo/tba-seal-384.png" alt="Temple Baptist Academy" width="512" height="512" decoding="async"></picture>
     </div>
   </section>
-  <!-- TODO(Jacob) item 11: photo band. Scaffold photo-band is a <template>, so visitors never see it. Preview: ?preview=content -->
-  <template data-scaffold="photo-band" data-item="11"><section class="photo-band content-scaffold" id="photo-band" aria-label="Photo band placeholder"><div class="container"><div class="photo-slot"><p class="scaffold-label">Placeholder &middot; item 11: photo band</p><p class="scaffold-value">photo, landscape, at least 1600 px wide (banner about 3:1, for example 1920&times;640; feature photo about 16:9, for example 1600&times;900)</p><p class="scaffold-note">Alt text: one short sentence describing the photo. Only photos where the people shown (and parents of minors) agreed.</p></div></div></section></template>
   <!-- TODO(Jacob) item 12: domain-dependent tags. Preview note only. -->
   <template data-scaffold="domain-note" data-item="12"><section class="domain-note content-scaffold" id="domain-note" aria-label="Domain placeholder"><div class="container"><p class="scaffold-label">Placeholder &middot; item 12: Academy domain</p><p class="scaffold-value">the Academy domain. Once chosen: canonical link, og:url, absolute og:image and twitter:image, structured-data url and logo, sitemap.xml and robots.txt.</p></div></section></template>
   <section id="about" class="band" aria-labelledby="about-title">
@@ -132,7 +139,7 @@
         <article>
           <h3>Program details</h3>
           <!-- TODO(Jacob) items 1-4: curriculum used, accreditation (if any), typical class sizes, and the school day/year schedule. Scaffold program-details (template). -->
-          <template data-scaffold="program-details" data-item="1-4"><dl class="scaffold-facts content-scaffold" id="program-details"><div id="scaffold-curriculum"><dt>Curriculum</dt><dd><span class="scaffold-value">item 1, curriculum name, for example &ldquo;Abeka&rdquo;</span></dd></div><div id="scaffold-accreditation"><dt>Accreditation</dt><dd><span class="scaffold-value">item 2, accrediting body, or &ldquo;not accredited&rdquo;</span></dd></div><div id="scaffold-class-size"><dt>Class sizes</dt><dd><span class="scaffold-value">item 3, typical or maximum class size</span></dd></div><div id="scaffold-schedule"><dt>Daily schedule</dt><dd><span class="scaffold-value">item 4, school hours, days, and school year dates</span></dd></div></dl></template>
+          <template data-scaffold="program-details" data-item="1-4"><div class="content-scaffold" id="program-details"><p class="scaffold-label">Placeholder &middot; items 1&ndash;4: program details</p><dl class="scaffold-facts"><div id="scaffold-curriculum"><dt>Curriculum</dt><dd><span class="scaffold-value">item 1, curriculum name, for example &ldquo;Abeka&rdquo;</span></dd></div><div id="scaffold-accreditation"><dt>Accreditation</dt><dd><span class="scaffold-value">item 2, accrediting body, or &ldquo;not accredited&rdquo;</span></dd></div><div id="scaffold-class-size"><dt>Class sizes</dt><dd><span class="scaffold-value">item 3, typical or maximum class size</span></dd></div><div id="scaffold-schedule"><dt>Daily schedule</dt><dd><span class="scaffold-value">item 4, school hours, days, and school year dates</span></dd></div></dl></div></template>
           <p>For details about our curriculum, accreditation, class sizes and daily schedule, call <a href="tel:+13163480260">(316) 348-0260</a> or email <a href="mailto:tbcwichita@gmail.com?subject=Academy%20program%20question">tbcwichita@gmail.com</a>.</p>
         </article>
       </div>
@@ -302,8 +309,10 @@
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+          <!-- Item 13 (decided, Jacob Dec 23): Give button. The URL is also set from the one constant in js/giving.js;
+           to change it, edit GIVING_URL there and the href on every data-give link (see CONTENT-CHECKLIST.md item 13). -->
+      <p class="footer-give"><a class="btn btn-give" href="https://tithe.ly/give" target="_blank" rel="noopener" data-give>Give<span class="visually-hidden"> to Temple Baptist Academy (opens Tithely in a new tab)</span></a></p>
     </nav>
-    <!-- TODO(Jacob) item 13: giving URL. Scaffold giving-slot (template) adds a Give link to Our Ministries. --><template data-scaffold="giving-slot" data-item="13"><div class="footer-col content-scaffold" id="giving-slot"><p class="scaffold-label">Placeholder &middot; item 13: giving URL</p><span class="btn scaffold-give">Placeholder: Give (giving URL)</span></div></template>
     <nav class="footer-col" aria-label="Our ministries">
       <h2 class="footer-heading">Our Ministries</h2>
       <ul>
@@ -319,12 +328,13 @@
   <a href="https://tbc-website.jacobreese95.workers.dev/"><picture><source type="image/webp" srcset="img/bar/tbc-wordmark-160.webp"><img src="img/bar/tbc-wordmark-160.png" alt="" width="548" height="160" loading="lazy" decoding="async"></picture><span>Church</span></a>
   <a href="https://generationoneict.com/"><picture><source type="image/webp" srcset="img/bar/gen-one-logo-160.webp"><img src="img/bar/gen-one-logo-160.png" alt="" width="504" height="160" loading="lazy" decoding="async"></picture><span>Generation One</span></a>
   <a href="index.html"><picture><source type="image/webp" srcset="img/logo/tba-eagle-256.webp"><img src="img/logo/tba-eagle-256.png" alt="" width="256" height="256" loading="lazy" decoding="async"></picture><span>Academy</span></a>
-</nav>
+    </nav>
 <!-- Mobile-only sticky actions (<= 600px). Hidden on larger screens with CSS. -->
 <nav class="mobile-cta" aria-label="Quick actions">
   <a class="btn btn-secondary" href="tel:+13163480260" aria-label="Call (316) 348-0260">Call</a>
   <a class="btn" href="#visit">Schedule a Visit</a>
-</nav>
+    </nav>
+<script src="js/giving.js" defer></script>
 <script src="js/menu.js" defer></script>
 <!-- Review only: shows the hidden content scaffolds when the URL has ?preview=content. Does nothing otherwise. -->
 <script src="js/content-preview.js" defer></script>
