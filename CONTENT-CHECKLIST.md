@@ -100,7 +100,7 @@ The enrollment inquiry form is **on**. It sends to the school administrator's ad
 The address will move to a more professional one later. To change it:
 
 1. `js/enroll-form.js`: change the one constant `var INQUIRY_RECIPIENT = "pleasedontbeshy@gmail.com"; // School administrator's address`. This is the address the form uses for visitors with JavaScript.
-2. `index.html`, the inquiry `<form id="inquiry-form">`: change the `action="https://formsubmit.co/pleasedontbeshy%40gmail.com"` fallback, which is used only by visitors without JavaScript. Write `@` as `%40`.
+2. `index.html`, the inquiry `<form id="inquiry-form">`: change the `action="https://formsubmit.co/pleasedontbeshy@gmail.com"` fallback, which is used by visitors without JavaScript and when the AJAX call falls back to a standard HTML POST.
 
 A test checks that the two match, so a mismatch fails CI. A new address needs its own one-time activation click.
 
@@ -108,7 +108,7 @@ A test checks that the two match, so a mismatch fails CI. A new address needs it
 
 Once the form has been activated, FormSubmit provides a **random-string alias** for the address (shown in the activation email or the FormSubmit dashboard). Swapping that alias into the constant (and the no-JavaScript fallback action) hides the real email address from the page source and cuts down on spam. Inquiries still arrive at the same inbox.
 
-Form fields (exactly these, no others): Parent/guardian name, Phone, Email, Preferred contact method (Phone / Text / Email), and for each child (1 or more rows): First name, Gender (Boy/Girl), Age, Grade they would enter (K, 1–12); Notes (optional). The form's only other inputs are FormSubmit's hidden settings (`_subject`, `_template`, `_captcha`) and the `_honey` spam honeypot. Privacy line: "We use this information only to contact your family about enrollment."
+Form fields (exactly these, no others): Parent/guardian name, Phone, Email, Preferred contact method (Phone / Text / Email), and for each child (1 or more rows): First name, Gender (Boy/Girl), Age, Grade they would enter (K, 1–12); Notes (optional). The form's only other inputs are FormSubmit's hidden settings (`_subject`, `_template`, `_captcha`, `_next`) and the `_honey` spam honeypot. Privacy line: "We use this information only to contact your family about enrollment."
 
 ## Enrollment (#enroll), "Enrollment details" list, plus FAQ "What grades do you offer, and what is tuition?"
 
