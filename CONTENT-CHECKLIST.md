@@ -14,16 +14,16 @@ Every open item (1–13) now has a placeholder ("scaffold") ready in `index.html
 
 | Item | Scaffold id(s) in `index.html` | Where it appears in preview |
 |---|---|---|
-| 1 Curriculum | `#scaffold-curriculum` (in `#program-details`) | Academics, Program details card |
-| 2 Accreditation | `#scaffold-accreditation` (in `#program-details`) | Academics, Program details card |
-| 3 Class sizes | `#scaffold-class-size` (in `#program-details`) | Academics, Program details card |
-| 4 Daily schedule | `#scaffold-schedule` (in `#program-details`) | Academics, Program details card |
+| 1 Curriculum | none (done, see item 1) | Live in Academics, Program details card |
+| 2 Accreditation | none (done, see item 2) | Live in Academics, Program details card |
+| 3 Class sizes | none (done, see item 3) | Live in Academics, Program details card |
+| 4 Daily schedule | `#scaffold-schedule` (partial: hours and routine live) | Academics, "A day at TBA" block |
 | 5 Visits/tours | `#scaffold-tours-step`, `#scaffold-tours-visit`, `#scaffold-tours-faq` | Enroll step 2, Plan a visit, FAQ "How do I schedule a visit?" |
-| 6 Application | `#scaffold-application`, `#scaffold-enroll-faq` | Enroll step 3, FAQ "How do I enroll?" |
-| 7 Enrollment / documents | `#scaffold-enrollment`, `#scaffold-documents`, `#scaffold-enroll-faq` | Enroll step 4, FAQ "How do I enroll?" |
-| 8 Grades offered | `#scaffold-grades`, `#scaffold-grades-faq` | Enrollment details list, FAQ "What grades..." |
-| 9 Tuition | `#scaffold-tuition`, `#scaffold-grades-faq` | Enrollment details list, FAQ "What grades..." |
-| 10 Enrollment dates | `#scaffold-dates` | Enrollment details list |
+| 6 Application | none (done, see item 6; form on, activation click pending) | Live in Enrollment, step 3, with the inquiry form below the steps |
+| 7 Enrollment / documents | none (done, see item 7) | Live in Enrollment, step 4 |
+| 8 Grades offered | none (done, see item 8) | Live in Enrollment details list and FAQ |
+| 9 Tuition | none (done, see item 9; costs and discounts later) | Live in Enrollment details list and FAQ |
+| 10 Enrollment dates | `#scaffold-dates` (partial: timeline live) | Enrollment details, "Registration timeline" |
 | 11 Photo banner | `#photo-banner` (template at the top of `<main>`) | Top of the home page, teal brand fallback |
 | 12 Domain | `#domain-note`, plus commented templates in `<head>` and below | After the hero (note only) |
 | 13 Giving URL | none (decided: Give button live, see item 13) | Header nav, mobile menu, footer |
@@ -40,28 +40,28 @@ For items 1–4, replace the Program details "call or email" sentence (or keep i
 - Needed: the curriculum or program the school uses, in one short sentence or a list.
 - Example: "Abeka curriculum" / "A Beka Book plus our own Bible curriculum"
 - Fill in: put the answer in `#scaffold-curriculum`'s `<dd>`, replacing the placeholder text.
-- Answer:
+- Answer: **Done (source: the school administrator via Jacob, Dec 23).** Program details card, "Curriculum": "We mainly use Abeka curriculum for our main and core classes, though not for every class. Bible classes are taught from the Bible itself."
 
 **2. Accreditation** · scaffold `#scaffold-accreditation`
 - Now: same "call or email" text.
 - Needed: accredited or not, and if so, by whom. If it's not accredited, say "don't mention it".
 - Example: "Accredited by ___" / "Not accredited; don't mention it"
 - Fill in: put the answer in `#scaffold-accreditation`'s `<dd>`, or delete that row if it shouldn't be mentioned.
-- Answer:
+- Answer: **Done (source: the school administrator via Jacob, Dec 23).** Program details card, "Accreditation": "Accredited by the National Association of Private Schools (NAPS)."
 
 **3. Class sizes** · scaffold `#scaffold-class-size`
 - Now: same "call or email" text.
 - Needed: typical or maximum class size, or the student-to-teacher ratio.
 - Example: "Classes average 12 students" / "No more than 15 per class"
 - Fill in: put the answer in `#scaffold-class-size`'s `<dd>`.
-- Answer:
+- Answer: **Done (source: the school administrator via Jacob, Dec 23; "1-4" clarified by Jacob, Dec 23).** Program details card, "Class size": "TBA is a small school, with 1 to 4 students per grade and fewer than 20 students per teacher at a time."
 
 **4. Daily schedule and school year** · scaffold `#scaffold-schedule`
 - Now: same "call or email" text.
 - Needed: school hours, days of the week, and roughly when the school year starts and ends.
 - Example: "Monday–Thursday, 8:30 a.m.–3:00 p.m.; school year mid-August to late May"
 - Fill in: put the answer in `#scaffold-schedule`'s `<dd>`.
-- Answer:
+- Answer: **Done for hours and daily routine (source: the school administrator via Jacob, Dec 23).** New "A day at TBA" block in Academics: "School hours: 8:00 a.m. to 3:50 p.m." · "Morning opening: Each morning opens with pledges, a song and prayer, then students spend time reading God's Word." · "Class periods: Classes typically change every 50 to 60 minutes." · "Building responsibility: After lunch and at the end of the day, students do a short chore, such as washing dishes, sweeping, taking out trash or picking up classrooms, helping them learn responsibility." **Still open:** school days of the week and school-year dates; placeholder `#scaffold-schedule` (now labelled "Placeholder · item 4: school days and school year") stays in the "A day at TBA" block.
 
 ## Enrollment (#enroll), "Four steps to enroll"
 
@@ -77,14 +77,38 @@ For items 1–4, replace the Program details "call or email" sentence (or keep i
 - Needed: how to get the application (a link or PDF to add, or "call the office"), the steps in order, and any requirements (for example an interview, a pastor reference, or an entrance test).
 - Example: "1. Request the application packet from the office. 2. Return it with the $__ fee. 3. Family interview."
 - Fill in: replace step 3's text with the steps (a link or PDF goes in as `<a href="...">`), add a short summary to the FAQ answer, then delete the templates.
-- Answer:
+- Answer: **Done (source: the school administrator via Jacob, Dec 23).** Step 3 "Application" now lists: "1. The family fills out a short online inquiry form." (links to the form) · "2. The school sets up an interview." · "3. After the interview, the family receives the application forms." The FAQ "How do I enroll?" now reads "Fill out the short online inquiry form, and the school will set up an interview. After the interview, the family receives the application forms." The `#scaffold-application` and `#scaffold-enroll-faq` placeholders are removed. The online inquiry form is live below the four steps (`#inquiry`) and sends to the school administrator (see "Inquiry form recipient" below).
 
 **7. Enrollment steps and required documents** · scaffolds `#scaffold-enrollment`, `#scaffold-documents`
 - Now: "Complete enrollment with the office."
 - Needed: what families do after they're accepted, and which documents they must bring.
 - Example: "Birth certificate, immunization records (or exemption), previous report cards/transcripts, signed statement of faith"
 - Fill in: replace step 4's text with what families do after acceptance, and add the documents as a `<ul>` under it (copy the list from `scaffold-documents`), then delete the templates.
-- Answer:
+- Answer: **Done (source: the school administrator via Jacob, Dec 23).** Step 4 "Enrollment" now reads "Bring to your interview:" with the list: "School records: transcripts (for homeschool families), or a signed records release so we can contact the previous school." and "A copy of the child's birth certificate." Nothing is uploaded or collected online. The `#scaffold-enrollment` and `#scaffold-documents` placeholders are removed.
+
+## Inquiry form recipient (item 6): set, activation pending
+
+The enrollment inquiry form is **on**. It sends to the school administrator's address, **pleasedontbeshy@gmail.com** (from the Orchestrator/Jacob, Dec 23). The "coming soon" note is removed and "Send inquiry" is enabled.
+
+### Activation: one click, done by Jacob's side
+
+- The **first real submission** through the form makes FormSubmit send a one-time **activation email** to pleasedontbeshy@gmail.com. Someone with access to that inbox must open it and **click the activation link once**. Until then, inquiries are not delivered.
+- Nobody on the web team sends a test submission: that first submission is what triggers the activation email, so Jacob's side handles it.
+
+### Changing the address later: a one-constant swap
+
+The address will move to a more professional one later. To change it:
+
+1. `js/enroll-form.js`: change the one constant `var INQUIRY_RECIPIENT = "pleasedontbeshy@gmail.com"; // School administrator's address`. This is the address the form uses for visitors with JavaScript.
+2. `index.html`, the inquiry `<form id="inquiry-form">`: change the `action="https://formsubmit.co/pleasedontbeshy%40gmail.com"` fallback, which is used only by visitors without JavaScript. Write `@` as `%40`.
+
+A test checks that the two match, so a mismatch fails CI. A new address needs its own one-time activation click.
+
+### Privacy tip
+
+Once the form has been activated, FormSubmit provides a **random-string alias** for the address (shown in the activation email or the FormSubmit dashboard). Swapping that alias into the constant (and the no-JavaScript fallback action) hides the real email address from the page source and cuts down on spam. Inquiries still arrive at the same inbox.
+
+Form fields (exactly these, no others): Parent/guardian name, Phone, Email, Preferred contact method (Phone / Text / Email), and for each child (1 or more rows): First name, Gender (Boy/Girl), Age, Grade they would enter (K, 1–12); Notes (optional). The form's only other inputs are FormSubmit's hidden settings (`_subject`, `_template`, `_captcha`) and the `_honey` spam honeypot. Privacy line: "We use this information only to contact your family about enrollment."
 
 ## Enrollment (#enroll), "Enrollment details" list, plus FAQ "What grades do you offer, and what is tuition?"
 
@@ -93,21 +117,21 @@ For items 1–4, replace the Program details "call or email" sentence (or keep i
 - Needed: the grade range, and preschool or kindergarten if offered.
 - Example: "Kindergarten through 12th grade" / "K4 through 8th grade"
 - Fill in: replace the "Grades offered" `<dd>` text with the grade range, and mention it in the FAQ answer, then delete the templates.
-- Answer:
+- Answer: **Done (Jacob, Dec 23).** "Kindergarten through 12th grade (K–12)" in the Enrollment details list ("Grades offered") and in the FAQ "What grades do you offer, and what is tuition?" ("We offer Kindergarten through 12th grade (K–12)."). The `#scaffold-grades` and `#scaffold-grades-faq` placeholders are removed.
 
 **9. Tuition and fees** · scaffold `#scaffold-tuition` (FAQ: `#scaffold-grades-faq`)
 - Now: "Call or email the office for current details."
 - Needed: tuition by grade or year, fees (registration, books), payment options, and any discounts (siblings, church members). Or say "keep 'contact the office'".
 - Example: "K–6: $___/year; 7–12: $___/year; registration fee $___; monthly payment plans available"
 - Fill in: replace the "Tuition" `<dd>` text, and mention tuition in the FAQ answer, then delete the templates.
-- Answer:
+- Answer: **Done for now (source: the school administrator via Jacob, Dec 23).** "Contact the office for tuition", with the office phone and email links, in the Enrollment details list and in the FAQ "What grades do you offer, and what is tuition?". **Confirmed by Jacob, Dec 23:** "Contact the office for tuition.", keeping the tel and mailto links. Costs and discounts will come later. The `#scaffold-tuition` placeholder is removed; the FAQ placeholder `#scaffold-grades-faq` now covers only item 8 (grades).
 
 **10. Enrollment dates and deadlines** · scaffold `#scaffold-dates`
 - Now: "Call or email the office for current details."
 - Needed: when enrollment opens, any deadlines, and whether students can enroll mid-year.
 - Example: "Enrollment for 2027–28 opens March 1; priority deadline April 30; rolling after that"
 - Fill in: replace the "Enrollment dates" `<dd>` text, then delete the template.
-- Answer:
+- Answer: **Partial (Jacob, Dec 23).** The "Enrollment dates" value now reads "See the registration timeline below. Enrollment is always open." Below the details list is a "Registration timeline" (ordered list): "**Early Registration, late spring:** especially for returning students, with an early-registration discount." · "**Mid-Summer Registration, around the first week of July.**" · "**Back-to-School Registration, at our Open House before the school year.**" Under it: "Enrollment is always open, so families can enroll at any time. Registration fees are lower when you register early." The FAQ "What grades do you offer, and what is tuition?" closing line now starts "Enrollment is always open, so families can enroll at any time." (there is no separate mid-year FAQ). **Still open: exact registration and Open House dates.** Placeholder `#scaffold-dates` stays, now labelled "Placeholder · item 10: exact registration and Open House dates", preview only, inside the timeline.
 
 ## Site-wide decisions
 

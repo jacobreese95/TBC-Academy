@@ -19,7 +19,7 @@ test.describe("content scaffolds", () => {
   test("scaffolds are inert templates on the normal page", async ({ page }) => {
     await page.goto("/index.html");
     const n = await page.locator("template[data-scaffold]").count();
-    expect(n).toBeGreaterThanOrEqual(13);
+    expect(n).toBeGreaterThanOrEqual(7); // content/jacob-answers-2 filled items 1-3 and 6-9
     // Nothing from a template is rendered or exposed.
     await expect(page.locator("#photo-banner")).toHaveCount(0);
     await expect(page.locator("#giving-slot")).toHaveCount(0);
@@ -32,13 +32,10 @@ test.describe("content scaffolds", () => {
     await expect(page.locator(".content-scaffold")).toHaveCount(templates - 1);
     await expect(page.locator("#photo-banner")).toBeVisible();
     await expect(page.locator(".preview-banner")).toBeVisible();
-    for (const id of ["domain-note", "program-details", "scaffold-tours-step", "scaffold-application",
-      "scaffold-enrollment", "scaffold-documents", "scaffold-grades", "scaffold-tuition", "scaffold-dates",
-      "scaffold-tours-visit", "scaffold-tours-faq", "scaffold-enroll-faq", "scaffold-grades-faq"]) {
+    for (const id of ["domain-note", "scaffold-schedule", "scaffold-tours-step",
+      "scaffold-dates", "scaffold-tours-visit", "scaffold-tours-faq"]) {
       await expect(page.locator("#" + id), id + " visible in preview").toBeVisible();
     }
-    // FAQ answers that hold scaffolds are opened so the placeholders can be reviewed.
-    await expect(page.locator("#scaffold-grades-faq")).toBeVisible();
   });
 
   test("preview banner count matches the visible placeholder labels", async ({ page }) => {
@@ -74,5 +71,46 @@ test.describe("content scaffolds", () => {
     await expect(page.locator(".content-scaffold")).toHaveCount(0);
     const visible = await page.evaluate(() => document.body.innerText);
     expect(visible).not.toMatch(PLACEHOLDER);
+  });
+});
+
+test.describe("answered content (content/jacob-answers-2)", () => {
+  test("normal page shows the answered program facts, day at TBA and tuition copy", async ({ page }) => {
+    await page.goto("/index.html");
+    await expect(page.locator("#academics .program-facts")).toContainText("We mainly use Abeka curriculum for our main and core classes, though not for every class. Bible classes are taught from the Bible itself.");
+    await expect(page.locator("#academics .program-facts")).toContainText("Accredited by the National Association of Private Schools (NAPS).");
+    await expect(page.locator("#academics .program-facts")).toContainText("TBA is a small school, with 1 to 4 students per grade and fewer than 20 students per teacher at a time.");
+    await expect(page.locator("#enroll .facts")).toContainText("Kindergarten through 12th grade (K–12)");
+    await expect(page.locator("#day-at-tba")).toContainText("8:00 a.m. to 3:50 p.m.");
+    await expect(page.locator("#enroll .facts")).toContainText("Contact the office for tuition");
+    // Filled placeholders are gone, unanswered ones remain as inert templates.
+    await expect(page.locator('template[data-scaffold="program-details"]')).toHaveCount(0);
+    await expect(page.locator('template[data-scaffold="scaffold-tuition"]')).toHaveCount(0);
+    await expect(page.locator('template[data-scaffold="scaffold-schedule"]')).toHaveCount(1);
+    await expect(page.locator('template[data-scaffold="scaffold-grades"]')).toHaveCount(0);
+    await expect(page.locator('template[data-scaffold="scaffold-grades-faq"]')).toHaveCount(0);
+    for (const id of ["scaffold-application", "scaffold-enrollment", "scaffold-documents", "scaffold-enroll-faq"]) {
+      await expect(page.locator('template[data-scaffold="' + id + '"]'), id + " removed").toHaveCount(0);
+    }
+    // Items 6 and 7 copy, and the active inquiry form.
+    await expect(page.locator("#enroll .steps")).toContainText("The family fills out a short");
+    await expect(page.locator("#enroll .steps")).toContainText("After the interview, the family receives the application forms.");
+    await expect(page.locator("#enroll .steps")).toContainText("Bring to your interview:");
+    await expect(page.locator("#enroll .steps")).toContainText("A copy of the child’s birth certificate.");
+    await expect(page.locator("#inquiry-form")).toBeVisible();
+    // Item 10 timeline; the exact-dates placeholder stays as an inert template.
+    await expect(page.locator("#registration-timeline .reg-steps li")).toHaveCount(3);
+    await expect(page.locator("#registration-timeline")).toContainText("Early Registration, late spring:");
+    await expect(page.locator("#registration-timeline")).toContainText("Enrollment is always open, so families can enroll at any time. Registration fees are lower when you register early.");
+    await expect(page.locator('template[data-scaffold="scaffold-dates"]')).toHaveCount(1);
+  });
+
+  test("preview keeps the item 4 partial placeholder and drops filled ones", async ({ page }) => {
+    await page.goto("/index.html?preview=content");
+    await expect(page.locator("#scaffold-schedule")).toBeVisible();
+    await expect(page.locator("#scaffold-dates .scaffold-label")).toHaveText("Placeholder · item 10: exact registration and Open House dates");
+    await expect(page.locator("#program-details")).toHaveCount(0);
+    await expect(page.locator("#scaffold-tuition")).toHaveCount(0);
+    await expect(page.locator(".preview-banner")).toContainText("(7 placeholders)");
   });
 });
