@@ -665,3 +665,13 @@ main, footer, .ministry-bar { overflow-wrap: break-word; }
    before the body is drawn; the body stays transparent until js/content-preview.js has inserted the
    banner and scaffolds, so they do not shift the page after first paint. Normal pages never get it. */
 html.preview-pending body{opacity:0}
+
+/* fix/print-background-and-jumps: print fixes.
+   1. The teal-forward page background (body{background:var(--teal-50)}, above) comes after the original
+      print rule that set body to white, so printed pages had a pale teal background. Set it white again here.
+   2. The "Academics", "Enrollment" and "Contact" buttons between sections (.section-next) only jump down the
+      page on screen. On paper they do nothing and were left stranded alone at the top or bottom of a page. */
+@media print{
+  body{background:#fff}
+  .section-next{display:none!important}
+}
