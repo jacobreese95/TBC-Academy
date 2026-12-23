@@ -675,3 +675,24 @@ html.preview-pending body{opacity:0}
   body{background:#fff}
   .section-next{display:none!important}
 }
+
+/* ux/mobile-polish: the phone quick-action bar links to #inquiry, which is a div inside the
+   Enrollment section, so it did not get the scroll offset that sections get. Give it the same
+   offset so the inquiry form is not hidden behind the sticky header after the jump. */
+#inquiry{scroll-margin-top:6rem}
+@media(max-width:800px){#inquiry{scroll-margin-top:12rem}}
+@media(max-width:600px){#inquiry{scroll-margin-top:5.5rem}}
+/* ux/mobile-polish: the quick-action label "Ask about enrollment" is longer than "Schedule a Visit".
+   Keep it on one line at every phone width, as at 320px, so the bar does not change height when the
+   web font loads (layout shift). Slightly tighter padding leaves room for it down to 320px. */
+@media(max-width:600px){
+  .mobile-cta .btn{white-space:nowrap;padding-left:.6rem;padding-right:.6rem}
+}
+/* ux/mobile-polish: on phones the two hero buttons stack, full width, as they already do below about 400px.
+   The shorter label "Ask about enrollment" would otherwise sit beside "Schedule a Visit" at about 404-412px
+   once the web font loads but wrap below it before, shifting the seal and the section below (CLS).
+   Stacking up to 430px keeps the layout the same before and after the font loads. */
+@media(max-width:430px){
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{justify-content:center;text-align:center}
+}
