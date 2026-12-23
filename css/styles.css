@@ -398,3 +398,15 @@ header nav a[aria-current]{color:var(--teal);text-decoration:underline;text-unde
   .site-footer{background:#fff;color:#000}
   .site-footer a,.site-footer .footer-name,.site-footer .footer-sub,.site-footer .footer-heading,.footer-bottom p{color:#000!important}
 }
+
+/* polish/mobile-teal: mobile polish after the teal-forward change. */
+/* Phones: the sticky action bar reserved space below the ministry bar, which showed as a pale strip of page
+   background. Move that space into the bar so the teal runs to the bottom of the page. */
+@media(max-width:600px){
+  body{padding-bottom:0}
+  .ministry-bar{padding-bottom:calc(1.8rem + 4.75rem + env(safe-area-inset-bottom,0px))}
+}
+/* Inline phone and email links in sentences (Program details, Enrollment details) were 20px tall.
+   Give them a 24px-tall tap area (WCAG 2.2 target size minimum) without changing the line spacing. */
+#academics article p a[href^="tel:"],#academics article p a[href^="mailto:"],.facts dd a,.not-found .lead a{display:inline-block;min-height:24px;line-height:24px}
+@media print and (max-width:600px){.ministry-bar{padding-bottom:1.8rem}}
