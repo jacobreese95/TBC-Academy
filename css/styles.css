@@ -696,3 +696,16 @@ html.preview-pending body{opacity:0}
   .hero-actions{flex-direction:column;align-items:stretch}
   .hero-actions .btn{justify-content:center;text-align:center}
 }
+
+/* ux/desktop-cards-polish */
+/* Enrollment steps: four equal-height columns on wide screens left steps 1 and 2 mostly empty,
+   and at tablet widths the fourth step sat alone on a second row. From 600px up, show a 2 by 2 grid
+   so each card is wider and neighbouring cards hold a similar amount of text. */
+@media(min-width:600px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* "Bible at the center" card: approved facts as a short list, so the card balances Program details. */
+.bible-points{margin:.9rem 0 0;padding:0;list-style:none}
+.bible-points li{padding:.6rem 0 .6rem .9rem;border-left:3px solid var(--teal)}
+.bible-points li+li{margin-top:.5rem}
+.bible-points strong{color:var(--teal)}
