@@ -85,14 +85,14 @@ test.describe("phone, email and cross-site link targets", () => {
     const allowed = [
       "https://tbc-website.jacobreese95.workers.dev/",
       "https://generationoneict.com/",
-      "https://tbc-app.jacobreese95.workers.dev/events.html",
+      "https://tbc-app.jacobreese95.workers.dev/events",
       "https://www.youtube.com/@TBCWichita1",
       "https://tithe.ly/give", // Give button (item 13, content/jacob-answers-1); placeholder giving URL
     ];
     for (const h of found) expect(allowed, "unexpected external link " + h).toContain(h);
     expect([...found]).toContain("https://tbc-website.jacobreese95.workers.dev/");
     expect([...found]).toContain("https://generationoneict.com/");
-    expect([...found]).toContain("https://tbc-app.jacobreese95.workers.dev/events.html");
+    expect([...found]).toContain("https://tbc-app.jacobreese95.workers.dev/events");
   });
 });
 
@@ -102,7 +102,7 @@ test.describe("phone, email and cross-site link targets", () => {
 const CROSS_SITE = [
   ["Church (main site)", "https://tbc-website.jacobreese95.workers.dev/"],
   ["Generation One", "https://generationoneict.com/"],
-  ["App calendar (Upcoming events)", "https://tbc-app.jacobreese95.workers.dev/events.html"],
+  ["App calendar (Upcoming events)", "https://tbc-app.jacobreese95.workers.dev/events"],
   ["YouTube", "https://www.youtube.com/@TBCWichita1"],
 ];
 
